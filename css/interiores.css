@@ -72,19 +72,15 @@ h1, h2, h3, h4 {
 .page-hero p { max-width: 700px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.1rem); }
 h2, .section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.14; }
 .section-heading p { font-size: .96rem; line-height: 1.6; }
-.section-pale, .section-lavender, .section-blue, .story-section {
+.section-pale, .section-lavender {
   --section-color: #f6f8fa;
   --fade-start: #fff;
   --fade-end: #fff;
   background: linear-gradient(180deg,var(--fade-start) 0%,var(--section-color) clamp(36px,5vw,72px),var(--section-color) calc(100% - clamp(36px,5vw,72px)),var(--fade-end) 100%);
 }
-.section-blue { --section-color: var(--blue); }
-.story-section { --section-color: #edf3f6; }
 .page-hero + :is(.section-pale, .section-lavender) { --fade-start: #f6f8fa; }
-:is(.section-pale, .section-lavender, .section-blue, .story-section):has(+ :is(.section-pale, .section-lavender, .section-blue, .story-section)) { --fade-end: var(--section-color); }
-:is(.section-pale, .section-lavender) + :is(.section-pale, .section-lavender, .section-blue, .story-section) { --fade-start: #f6f8fa; }
-.section-blue + :is(.section-pale, .section-lavender, .section-blue, .story-section) { --fade-start: var(--blue); }
-.story-section + :is(.section-pale, .section-lavender, .section-blue, .story-section) { --fade-start: #edf3f6; }
+:is(.section-pale, .section-lavender):has(+ :is(.section-pale, .section-lavender, .section-blue, .story-section)) { --fade-end: #f6f8fa; }
+:is(.section-pale, .section-lavender, .section-blue, .story-section) + :is(.section-pale, .section-lavender) { --fade-start: #f6f8fa; }
 .button, .tab-button { border-radius: 6px; }
 .button {
   gap: 9px; padding: 10px 22px; border: 1px solid rgba(30,41,59,.18);
@@ -117,7 +113,7 @@ h2, .section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1
 .tech-card .button { margin-top: 20px; }
 .feature-line { justify-content: center; gap: 12px 30px; }
 .feature-line span { border: 0; border-radius: 0; padding: 0; background: transparent; font-size: .95rem; }
-.feature-line span::before { content: "✓"; color: #689f21; font-weight: 700; margin-right: 9px; }
+.feature-line span::before { content: "\2713"; color: #689f21; font-weight: 700; margin-right: 9px; }
 .feature-line span:hover { transform: none; box-shadow: none; }
 .differential-grid article { min-height: 0; border: 0; background: transparent; }
 .badge { border: 0; padding: 8px 0; background: transparent; }
