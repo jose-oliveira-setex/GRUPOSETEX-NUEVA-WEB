@@ -48,6 +48,21 @@ test("las páginas utilizan el logotipo completo adecuado a cada fondo", () => {
   for (const html of [home, admin, interior]) assert.doesNotMatch(html, /setex-logo-mark\.png/);
 });
 
+test("el inicio muestra las imágenes correspondientes a cada solución", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const images = [
+    "parking-regulado-home.jpg",
+    "aparcamientos-home.jpg",
+    "gruas-home.jpg",
+    "grandes-infraestructuras-home.jpg",
+    "sample-city-night.jpg"
+  ];
+  for (const [index, image] of images.entries()) {
+    assert.match(home, new RegExp(`class="solution-media(?: is-active)?" data-index="${index}">\\s*<img src="assets/${image.replace(".", "\\.")}"`));
+    assert.ok(fs.existsSync(path.join(root, "assets", image)), image);
+  }
+});
+
 test("las tecnologías tienen sus seis páginas de detalle y aparecen en los servicios", () => {
   const names = ["CRD", "FOTOGRUA", "ARKI", "GESTORA", "CORESETEX PLUS", "GESTDEPOSITO"];
   for (const page of ["technology", "ora", "tow"]) {

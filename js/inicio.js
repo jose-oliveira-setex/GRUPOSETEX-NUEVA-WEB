@@ -43,24 +43,24 @@ window.addEventListener('DOMContentLoaded', () => {
     .fromTo(
       '#hero-media-reveal',
       {
-        clipPath: 'inset(3.5% 4% 3.5% 4% round 28px)'
+        clipPath: 'inset(7% 8% 7% 8% round 40px)'
       },
       {
         clipPath: 'inset(0% 0% 0% 0% round 0px)',
-        duration: 1.25,
+        duration: 1.45,
         ease: 'power3.inOut'
       }
     )
     .fromTo(
       '.hero-bg-media',
-      { scale: 1.12 },
-      { scale: 1, duration: 1.45, ease: 'power2.out' },
+      { scale: 1.2 },
+      { scale: 1, duration: 1.65, ease: 'power2.out' },
       '<'
     )
     .from(
       '.navbar',
       {
-        y: -16,
+        y: -24,
         opacity: 0,
         duration: 0.7
       },
@@ -78,7 +78,7 @@ window.addEventListener('DOMContentLoaded', () => {
     .from(
       '.hero-animate-sub',
       {
-        y: 22,
+        y: 32,
         opacity: 0,
         duration: 0.75
       },
@@ -87,7 +87,7 @@ window.addEventListener('DOMContentLoaded', () => {
     .from(
       '.hero-animate-cta .btn-pill',
       {
-        y: 18,
+        y: 26,
         opacity: 0,
         duration: 0.65,
         stagger: 0.1
