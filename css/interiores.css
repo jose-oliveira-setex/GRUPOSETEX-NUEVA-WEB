@@ -102,7 +102,7 @@ h2, .section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1
 .technology-row:last-child, .experience-row:last-child { margin-bottom: 0; }
 .technology-image { min-height: 300px; border-radius: 12px; background-position: center; background-size: cover; }
 .tech-card .button { margin-top: 20px; }
-.feature-line { justify-content: flex-start; gap: 12px 30px; }
+.feature-line { justify-content: center; gap: 12px 30px; }
 .feature-line span { border: 0; border-radius: 0; padding: 0; background: transparent; font-size: .95rem; }
 .feature-line span::before { content: "✓"; color: #689f21; font-weight: 700; margin-right: 9px; }
 .feature-line span:hover { transform: none; box-shadow: none; }
