@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { routeUrl, renderPage, pageFiles, detailFiles } = require("./app.js");
+const { routeUrl, renderPage, pageFiles, detailFiles, createGlobeRotation } = require("./app.js");
 const root = path.resolve(__dirname, "..");
 
 test("las rutas internas conservan secciones y parámetros sin usar fragmentos de aplicación", () => {
@@ -90,16 +90,18 @@ test("movilidad y ZBE comparten contenido sin repetir el bloque de imagen", () =
   assert.match(legacy, /http-equiv="refresh" content="0;url=movilidad-inteligente\.html"/);
 });
 
-test("usuarios solo muestra el portal y Costa Rica no inventa servicios", () => {
+test("usuarios solo muestra el portal y Costa Rica no aparece como municipio español", () => {
   for (const page of ["user", "userTow", "userParking"]) {
     const html = renderPage(page);
     assert.match(html, /Portal del servicio/);
     assert.doesNotMatch(html, /Ampliar información/);
   }
-  const where = renderPage("where");
-  assert.match(where, /href="#internacional"/);
-  assert.match(where, /Costa Rica/);
-  assert.match(where, /Ciudad y servicios pendientes de confirmar/);
+  const wherePages = [renderPage("where"), fs.readFileSync(path.join(root, "donde-operamos.html"), "utf8")];
+  for (const where of wherePages) {
+    assert.match(where, /España y Costa Rica/);
+    assert.doesNotMatch(where, /href="#internacional"|id="internacional"/);
+  }
+  assert.doesNotMatch(renderPage("user"), /Costa Rica/);
 });
 
 test("los casos de experiencia alternan su presentación", () => {
@@ -125,6 +127,44 @@ test("el mapa detallado usa OpenFreeMap y conserva la atribución de MapLibre", 
   assert.match(source, /style: "https:\/\/tiles\.openfreemap\.org\/styles\/bright"/);
   assert.doesNotMatch(source, /tile\.openstreetmap\.org/);
   assert.doesNotMatch(source, /attributionControl:\s*false/);
+});
+
+test("la rotación espera tres segundos tras la interacción y respeta la pausa y el zoom", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let globalView = true;
+  const rotation = createGlobeRotation(false, () => globalView, () => {});
+  rotation.begin();
+  t.mock.timers.tick(4000);
+  assert.equal(rotation.isRotating(), false);
+  rotation.end();
+  t.mock.timers.tick(2999);
+  assert.equal(rotation.isRotating(), false);
+  t.mock.timers.tick(1);
+  assert.equal(rotation.isRotating(), true);
+  rotation.toggle();
+  rotation.begin();
+  rotation.end();
+  t.mock.timers.tick(3000);
+  assert.equal(rotation.isRotating(), false);
+  rotation.toggle();
+  rotation.begin();
+  globalView = false;
+  rotation.end();
+  t.mock.timers.tick(3000);
+  assert.equal(rotation.isRotating(), false);
+  globalView = true;
+  rotation.begin();
+  rotation.end();
+  t.mock.timers.tick(3000);
+  assert.equal(rotation.isRotating(), true);
+  rotation.dispose();
+
+  const reduced = createGlobeRotation(true, () => true, () => {});
+  reduced.begin();
+  reduced.end();
+  t.mock.timers.tick(3000);
+  assert.equal(reduced.isRotating(), false);
+  reduced.dispose();
 });
 
 test("las maquetas enlazan a archivos y secciones existentes", () => {

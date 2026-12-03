@@ -109,7 +109,6 @@ h2, .section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1
 .differential-grid article { min-height: 0; border: 0; background: transparent; }
 .badge { border: 0; padding: 8px 0; background: transparent; }
 .badge:hover { transform: none; box-shadow: none; }
-.international-presence { margin-top: 48px; }
 .globe-service-link.button { margin: 0 0 12px 19px; font-size: .85rem; text-decoration: none; color: white; }
 @media (min-width: 901px) {
   .image-first > :last-child { grid-column: 1; grid-row: 1; }

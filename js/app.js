@@ -135,6 +135,10 @@ const operatingSites = [
   { id:"vigo", city:"Vigo", region:"Galicia", coordinates:[-8.72,42.24], mapPosition:[31,27], services:["tow"], serviceName:"Grúa municipal", detail:"Servicio grúa Vigo", route:"user?service=tow" },
   { id:"ciudad-rodrigo", city:"Ciudad Rodrigo", region:"Castilla y León", coordinates:[-6.5377,40.599], mapPosition:[42,42], services:["ora"], serviceName:"Estacionamiento regulado", detail:"Servicio ORA", route:"user?service=ora" }
 ];
+const globeSites = [
+  ...operatingSites,
+  { id:"costa-rica", city:"Costa Rica", region:"Centroamérica", coordinates:[-84.2,9.9], zoom:6, services:["ora"], serviceName:"Estacionamiento regulado", detail:"Ubicación aproximada", route:"ora" }
+];
 
 function link(id, label, cls = "") {
   return `<a class="${cls}" href="${routeUrl(id)}">${label}</a>`;
@@ -238,13 +242,12 @@ function wherePage() {
   <section class="section section-pale"><div class="container">
     ${sectionHeading("Nuestra cobertura geográfica","Explora el globo, acércate al mapa y consulta los servicios representados en cada zona.")}
     <div class="globe-toolbar">
-      <a class="button button-green" href="#internacional">Internacional →</a>
       <div class="globe-filters" role="group" aria-label="Filtrar por servicio">${filters.map(([name,id])=>`<button type="button" class="tab-button ${id==="all"?"active":""}" data-location-filter="${id}" aria-pressed="${id==="all"}">${name}</button>`).join("")}</div>
       <form class="search-box globe-search" data-globe-search><input aria-label="Buscar municipio o zona" placeholder="Buscar municipio o zona"><button class="button" type="submit">Buscar →</button></form>
     </div>
     <div class="globe-layout">
       <div class="globe-visual">
-        <div class="globe-heading"><span class="globe-kicker">PRESENCIA SETEX</span><strong>España</strong><span>Servicios urbanos representados</span></div>
+        <div class="globe-heading"><span class="globe-kicker">PRESENCIA SETEX</span><strong>España y Costa Rica</strong><span>Servicios urbanos representados</span></div>
         <div class="globe-container">
           <div id="detailed-globe" hidden></div>
           <canvas id="operations-globe" tabindex="0" role="application" aria-label="Globo interactivo. Arrastra para girar, usa las flechas del teclado para rotar y selecciona un punto para ver el servicio."></canvas>
@@ -261,13 +264,12 @@ function wherePage() {
         <p class="globe-hint" id="globe-error" role="status" hidden></p>
       </div>
       <section class="globe-results" aria-labelledby="globe-list-title">
-        <div class="globe-results-heading"><div><span class="globe-kicker">ZONAS CON SERVICIO</span><h2 id="globe-list-title">Municipios</h2></div><span class="globe-count" id="globe-count">3</span></div>
+        <div class="globe-results-heading"><div><span class="globe-kicker">ZONAS CON SERVICIO</span><h2 id="globe-list-title">Ubicaciones</h2></div><span class="globe-count" id="globe-count">${globeSites.length}</span></div>
         <div class="globe-location-list" id="globe-location-list"></div>
       </section>
     </div>
-    <p class="globe-disclaimer">Los municipios y los puntos mostrados son ejemplos aproximados, no ubicaciones operativas confirmadas.</p>
+    <p class="globe-disclaimer">Las ubicaciones y los puntos mostrados son ejemplos aproximados, no ubicaciones operativas confirmadas.</p>
     <p class="globe-attribution">Globo alternativo: Natural Earth · D3-geo.</p>
-    <section id="internacional" class="international-presence anchor-section"><h2>Presencia internacional</h2><h3>Costa Rica</h3><p>Ciudad y servicios pendientes de confirmar.</p></section>
   </div></section>`);
 }
 
@@ -287,7 +289,7 @@ function renderGlobeLocations(container, sites, selectedId, onSelect) {
   const count = document.getElementById("globe-count");
   if (count) count.textContent = String(sites.length);
   if (!sites.length) {
-    container.innerHTML = `<p class="globe-empty">No hay municipios de ejemplo para este filtro. Prueba otro servicio.</p>`;
+    container.innerHTML = `<p class="globe-empty">No hay ubicaciones de ejemplo para este filtro. Prueba otro servicio.</p>`;
     return;
   }
   container.innerHTML = sites.map(site => `<article class="globe-location-card ${site.id===selectedId?"selected":""}">
@@ -300,6 +302,48 @@ function renderGlobeLocations(container, sites, selectedId, onSelect) {
     const site = sites.find(item => item.id === button.dataset.siteSelect);
     if (site && onSelect) onSelect(site);
   }));
+}
+
+function createGlobeRotation(reducedMotion, canRotate, onChange) {
+  let rotating = !reducedMotion;
+  let manuallyPaused = false;
+  let interacting = false;
+  let timer;
+  const update = enabled => {
+    rotating = enabled;
+    onChange(rotating);
+  };
+  return {
+    begin() {
+      clearTimeout(timer);
+      interacting = true;
+      update(false);
+    },
+    end() {
+      interacting = false;
+      clearTimeout(timer);
+      if (!reducedMotion && !manuallyPaused) {
+        timer = setTimeout(() => {
+          if (!interacting && canRotate()) update(true);
+        }, 3000);
+      }
+      onChange(rotating);
+    },
+    toggle() {
+      clearTimeout(timer);
+      manuallyPaused = rotating;
+      update(!manuallyPaused && !reducedMotion && canRotate());
+    },
+    refresh() {
+      onChange(rotating);
+    },
+    isRotating() {
+      return rotating;
+    },
+    dispose() {
+      clearTimeout(timer);
+    }
+  };
 }
 
 function setupDetailedGlobe() {
@@ -333,7 +377,7 @@ function setupDetailedGlobe() {
   }
 
   canvas.hidden = true;
-  map.getCanvas().setAttribute("aria-label", "Globo interactivo. Arrastra para explorar, usa el teclado o los controles para acercar y selecciona un municipio.");
+  map.getCanvas().setAttribute("aria-label", "Globo interactivo. Arrastra para explorar, usa el teclado o los controles para acercar y selecciona una ubicación.");
   if (loading) loading.hidden = true;
   const fallbackAttribution = document.querySelector(".globe-attribution");
   if (fallbackAttribution) fallbackAttribution.hidden = true;
@@ -342,23 +386,35 @@ function setupDetailedGlobe() {
   const listeners = new AbortController();
   let styleReady = false;
   let detailedStopped = false;
-  let autoRotate = !reducedMotion;
   let activeFilter = "all";
   let searchTerm = "";
   let selectedId = "";
-  let visibleSites = [...operatingSites];
-  const setRotation = enabled => {
-    autoRotate = enabled;
+  let visibleSites = [...globeSites];
+  const rotation = createGlobeRotation(reducedMotion, () => map.getZoom() < 3 && !map.isMoving(), enabled => {
     if (toggleButton) {
       toggleButton.disabled = reducedMotion || map.getZoom() >= 3;
       toggleButton.textContent = reducedMotion ? "Rotación automática pausada" : map.getZoom() >= 3 ? "Aleja el mapa para girar" : enabled ? "Pausar rotación" : "Reanudar rotación";
       toggleButton.setAttribute("aria-pressed", String(enabled));
     }
+  });
+  let userMovement = false;
+  const pointers = new Set();
+  container.addEventListener("pointerdown", event => {
+    pointers.add(event.pointerId);
+    rotation.begin();
+  }, { signal: listeners.signal });
+  const endPointer = event => {
+    if (!pointers.delete(event.pointerId) || pointers.size) return;
+    if (map.isMoving()) userMovement = true;
+    else rotation.end();
   };
+  window.addEventListener("pointerup", endPointer, { signal: listeners.signal });
+  window.addEventListener("pointercancel", endPointer, { signal: listeners.signal });
   const selectSite = site => {
-    setRotation(false);
+    rotation.begin();
     selectedId = site.id;
-    map.flyTo({ center: site.coordinates, zoom: Math.max(map.getZoom(), 13), duration: reducedMotion ? 0 : 1400 });
+    map.flyTo({ center: site.coordinates, zoom: site.zoom || Math.max(map.getZoom(), 13), duration: reducedMotion ? 0 : 1400 });
+    rotation.end();
     updateList();
     hint.textContent = `${site.city}, ${site.region} · ${site.serviceName}. Punto aproximado de ejemplo.`;
   };
@@ -369,7 +425,7 @@ function setupDetailedGlobe() {
       element.classList.toggle("selected", id === selectedId);
     });
   };
-  operatingSites.forEach(site => {
+  globeSites.forEach(site => {
     const marker = document.createElement("button");
     marker.type = "button";
     marker.className = "detailed-marker";
@@ -380,7 +436,7 @@ function setupDetailedGlobe() {
     markers.set(site.id, marker);
   });
   const applyFilters = () => {
-    visibleSites = operatingSites.filter(site => {
+    visibleSites = globeSites.filter(site => {
       const matchesFilter = activeFilter === "all" || site.services.includes(activeFilter);
       const text = `${site.city} ${site.region} ${site.serviceName}`.toLocaleLowerCase("es");
       return matchesFilter && (!searchTerm || text.includes(searchTerm));
@@ -389,7 +445,7 @@ function setupDetailedGlobe() {
     updateList();
     hint.textContent = visibleSites.length
       ? `${visibleSites.length} ${visibleSites.length === 1 ? "ubicación representada" : "ubicaciones representadas"} · selecciona un punto para acercarte.`
-      : "No hay municipios de ejemplo para esta búsqueda o servicio.";
+      : "No hay ubicaciones de ejemplo para esta búsqueda o servicio.";
   };
   map.on("style.load", () => {
     styleReady = true;
@@ -399,6 +455,7 @@ function setupDetailedGlobe() {
     console.error("No se pudo cargar parte de la cartografía:", event.error);
     if (!styleReady && !detailedStopped) {
       detailedStopped = true;
+      rotation.dispose();
       listeners.abort();
       visibilityObserver.disconnect();
       map.remove();
@@ -426,14 +483,19 @@ function setupDetailedGlobe() {
     mapError.hidden = false;
   });
   map.on("movestart", event => {
-    if (event.originalEvent) setRotation(false);
+    if (event.originalEvent) {
+      userMovement = true;
+      rotation.begin();
+    }
+  });
+  map.on("moveend", () => {
+    if (userMovement && !pointers.size) {
+      userMovement = false;
+      rotation.end();
+    }
   });
   map.on("zoom", () => {
-    if (map.getZoom() >= 3 && autoRotate) setRotation(false);
-    else if (toggleButton && !reducedMotion) {
-      toggleButton.disabled = map.getZoom() >= 3;
-      toggleButton.textContent = toggleButton.disabled ? "Aleja el mapa para girar" : autoRotate ? "Pausar rotación" : "Reanudar rotación";
-    }
+    rotation.refresh();
   });
   document.querySelectorAll("[data-location-filter]").forEach(button => button.addEventListener("click", () => {
     activeFilter = button.dataset.locationFilter;
@@ -462,15 +524,20 @@ function setupDetailedGlobe() {
   document.querySelectorAll("[data-globe]").forEach(button => button.addEventListener("click", () => {
     const action = button.dataset.globe;
     if (action === "toggle") {
-      setRotation(!autoRotate);
+      rotation.toggle();
     } else {
-      setRotation(false);
+      rotation.begin();
+      userMovement = true;
       if (action === "reset") {
         selectedId = "";
         map.easeTo({ center: initialCenter, zoom: initialZoom, bearing: 0, pitch: 0, duration: reducedMotion ? 0 : 700 });
         updateList();
       } else if (action === "zoom-in") map.zoomIn({ duration: reducedMotion ? 0 : 300 });
       else if (action === "zoom-out") map.zoomOut({ duration: reducedMotion ? 0 : 300 });
+      if (!map.isMoving()) {
+        userMovement = false;
+        rotation.end();
+      }
     }
   }, { signal: listeners.signal }));
   if (reducedMotion && toggleButton) {
@@ -485,11 +552,13 @@ function setupDetailedGlobe() {
   const animate = now => {
     if (detailedStopped) return;
     if (!container.isConnected) {
+      rotation.dispose();
+      listeners.abort();
       visibilityObserver.disconnect();
       map.remove();
       return;
     }
-    if (visible && autoRotate && !document.hidden && map.getZoom() < 3 && now - lastFrame > 40) {
+    if (visible && rotation.isRotating() && !document.hidden && map.getZoom() < 3 && !map.isMoving() && now - lastFrame > 40) {
       const center = map.getCenter();
       map.jumpTo({ center: [center.lng + 0.08, center.lat] });
       lastFrame = now;
@@ -511,7 +580,7 @@ function setupOperationsGlobe(skipDetailed = false) {
   const showUnavailable = message => {
     if (loading) loading.textContent = message;
     if (hint) hint.textContent = "El mapa 3D no está disponible en este momento.";
-    if (list) renderGlobeLocations(list,operatingSites,"",null);
+    if (list) renderGlobeLocations(list,globeSites,"",null);
     document.querySelectorAll("[data-location-filter], [data-globe], [data-globe-search] input, [data-globe-search] button").forEach(control => {
       control.disabled = true;
     });
@@ -530,7 +599,6 @@ function setupOperationsGlobe(skipDetailed = false) {
   const initialRotation = [4,-40,0];
   let rotation = [...initialRotation];
   let zoom = 1;
-  let autoRotate = !reducedMotion;
   let dragging = false;
   let dragged = false;
   let lastPointer = [0,0];
@@ -541,11 +609,18 @@ function setupOperationsGlobe(skipDetailed = false) {
   let path;
   let world;
   let spain;
-  let visibleSites = [...operatingSites];
+  let visibleSites = [...globeSites];
   let activeFilter = "all";
   let searchTerm = "";
   let selectedId = "";
   let lastFrameTime = 0;
+  const toggleButton = document.querySelector('[data-globe="toggle"]');
+  const rotationControl = createGlobeRotation(reducedMotion, () => zoom <= 1.05, enabled => {
+    if (!toggleButton) return;
+    toggleButton.disabled = reducedMotion || zoom > 1.05;
+    toggleButton.textContent = reducedMotion ? "Rotación automática pausada" : zoom > 1.05 ? "Aleja el mapa para girar" : enabled ? "Pausar rotación" : "Reanudar rotación";
+    toggleButton.setAttribute("aria-pressed", String(enabled));
+  });
 
   const statusText = message => {
     if (hint) hint.textContent = message;
@@ -640,15 +715,17 @@ function setupOperationsGlobe(skipDetailed = false) {
   };
   const updateList = () => renderGlobeLocations(list,visibleSites,selectedId,selectSite);
   const selectSite = site => {
+    rotationControl.begin();
     selectedId = site.id;
     rotation = [-site.coordinates[0],-site.coordinates[1],0];
     updateProjection();
     draw(performance.now());
     updateList();
     statusText(`${site.city}, ${site.region} · ${site.serviceName}`);
+    rotationControl.end();
   };
   const applyFilters = () => {
-    visibleSites = operatingSites.filter(site => {
+    visibleSites = globeSites.filter(site => {
       const matchesFilter = activeFilter === "all" || site.services.includes(activeFilter);
       const haystack = `${site.city} ${site.region} ${site.serviceName}`.toLocaleLowerCase("es");
       return matchesFilter && (!searchTerm || haystack.includes(searchTerm));
@@ -658,7 +735,7 @@ function setupOperationsGlobe(skipDetailed = false) {
     draw(performance.now());
     statusText(visibleSites.length
       ? `${visibleSites.length} ${visibleSites.length===1?"ubicación representada":"ubicaciones representadas"} · arrastra para girar el globo.`
-      : "No hay municipios de ejemplo para esta búsqueda o servicio.");
+      : "No hay ubicaciones de ejemplo para esta búsqueda o servicio.");
   };
   const nearestSite = (x,y) => {
     let nearest = null;
@@ -703,6 +780,7 @@ function setupOperationsGlobe(skipDetailed = false) {
     });
     globeResizeObserver.observe(canvas);
     canvas.addEventListener("pointerdown", event => {
+      rotationControl.begin();
       dragging = true;
       dragged = false;
       lastPointer = [event.clientX,event.clientY];
@@ -739,23 +817,28 @@ function setupOperationsGlobe(skipDetailed = false) {
         if (site) selectSite(site);
       }
       dragged = false;
+      rotationControl.end();
     };
     canvas.addEventListener("pointerup",endDrag);
     canvas.addEventListener("pointercancel",endDrag);
     canvas.addEventListener("wheel",event => {
       event.preventDefault();
+      rotationControl.begin();
       zoom = Math.max(.78,Math.min(1.7,zoom+(event.deltaY<0?.08:-.08)));
       updateProjection();
       draw(performance.now());
+      rotationControl.end();
     },{ passive:false });
     canvas.addEventListener("keydown",event => {
       const changes = { ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,8],ArrowDown:[0,-8] };
       if (!changes[event.key]) return;
       event.preventDefault();
+      rotationControl.begin();
       rotation[0] += changes[event.key][0];
       rotation[1] = Math.max(-78,Math.min(78,rotation[1]+changes[event.key][1]));
       updateProjection();
       draw(performance.now());
+      rotationControl.end();
     });
     document.querySelectorAll("[data-location-filter]").forEach(button => button.addEventListener("click",() => {
       activeFilter = button.dataset.locationFilter;
@@ -770,32 +853,29 @@ function setupOperationsGlobe(skipDetailed = false) {
     document.querySelector("[data-globe-search]").addEventListener("submit",event => {
       event.preventDefault();
       searchTerm = event.currentTarget.querySelector("input").value.trim().toLocaleLowerCase("es");
-      const match = operatingSites.find(site => `${site.city} ${site.region} ${site.serviceName}`.toLocaleLowerCase("es").includes(searchTerm));
-      if (match) {
-        rotation = [-match.coordinates[0],-match.coordinates[1],0];
-        selectedId = match.id;
-        updateProjection();
-      }
       applyFilters();
+      if (searchTerm && visibleSites.length) selectSite(visibleSites[0]);
     });
     document.querySelectorAll("[data-globe]").forEach(button => button.addEventListener("click",() => {
       const action = button.dataset.globe;
       if (action === "toggle") {
-        autoRotate = !autoRotate;
-        button.textContent = autoRotate ? "Pausar rotación" : "Reanudar rotación";
-        button.setAttribute("aria-pressed",String(autoRotate));
+        rotationControl.toggle();
       } else if (action === "reset") {
+        rotationControl.begin();
         rotation = [...initialRotation];
         zoom = 1;
         selectedId = "";
       } else if (action === "zoom-in") {
+        rotationControl.begin();
         zoom = Math.min(1.7,zoom+.12);
       } else if (action === "zoom-out") {
+        rotationControl.begin();
         zoom = Math.max(.78,zoom-.12);
       }
       updateProjection();
       draw(performance.now());
       updateList();
+      if (action !== "toggle") rotationControl.end();
     }));
     const search = document.querySelector("[data-globe-search] input");
     search.addEventListener("input",() => {
@@ -806,10 +886,13 @@ function setupOperationsGlobe(skipDetailed = false) {
     });
     let last = performance.now();
     const animate = now => {
-      if (generation !== globeGeneration || !canvas.isConnected) return;
+      if (generation !== globeGeneration || !canvas.isConnected) {
+        rotationControl.dispose();
+        return;
+      }
       const delta = Math.min((now-last)/1000,.05);
       last = now;
-      if (autoRotate && !dragging) {
+      if (rotationControl.isRotating() && !dragging && zoom <= 1.05) {
         rotation[0] += delta*2.1;
         updateProjection();
         draw(now);
@@ -819,7 +902,6 @@ function setupOperationsGlobe(skipDetailed = false) {
       lastFrameTime = now;
       globeFrame = requestAnimationFrame(animate);
     };
-    const toggleButton = document.querySelector('[data-globe="toggle"]');
     if (reducedMotion && toggleButton) {
       toggleButton.disabled = true;
       toggleButton.textContent = "Rotación automática pausada";
@@ -828,6 +910,7 @@ function setupOperationsGlobe(skipDetailed = false) {
     globeFrame = requestAnimationFrame(animate);
   } catch (error) {
     if (generation !== globeGeneration || !canvas.isConnected) return;
+    rotationControl.dispose();
     showUnavailable("No se pudo cargar la cartografía. Recarga la página para volver a intentarlo.");
     console.error("Fallo al cargar la cartografía de Dónde Operamos:",error);
   }
@@ -1291,7 +1374,7 @@ function bindInteractions(page) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { pageFiles, detailFiles, renderPage, routeUrl };
+  module.exports = { pageFiles, detailFiles, renderPage, routeUrl, createGlobeRotation };
 } else if (!redirectLegacyRoute()) {
   if (!document.body.hasAttribute("data-mockup")) {
     const page = document.body.dataset.page;
