@@ -76,15 +76,6 @@ window.addEventListener('DOMContentLoaded', () => {
       '-=0.7'
     )
     .from(
-      '.hero-animate-sub',
-      {
-        y: 32,
-        opacity: 0,
-        duration: 0.75
-      },
-      '-=0.5'
-    )
-    .from(
       '.hero-animate-cta .btn-pill',
       {
         y: 26,
@@ -92,7 +83,7 @@ window.addEventListener('DOMContentLoaded', () => {
         duration: 0.65,
         stagger: 0.1
       },
-      '-=0.45'
+      '-=0.2'
     );
 });
 

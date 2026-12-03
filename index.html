@@ -1,511 +1,905 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Soluciones de movilidad, estacionamiento y gestión urbana para administraciones públicas y grandes infraestructuras.">
-  <meta name="robots" content="noindex, follow">
-  <title>Grupo Setex — Gestionamos hoy la movilidad de las ciudades del mañana</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/inicio.css" />
-  <link rel="stylesheet" href="css/maquetas.css" />
-  <link rel="stylesheet" href="css/aviso.css" />
-</head>
-<body data-mockup>
-  <div class="draft-notice">Maqueta de presentación: la información y las cifras son inventadas o están pendientes de validación.</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Soluciones de movilidad, estacionamiento y gestión urbana para administraciones públicas y grandes infraestructuras."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <title>Grupo Setex — Gestionamos hoy la movilidad de las ciudades del mañana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/maquetas.css" />
+    <link rel="stylesheet" href="css/aviso.css" />
+  </head>
+  <body data-mockup>
+    <div class="draft-notice">
+      Maqueta de presentación: la información y las cifras son inventadas o están pendientes de
+      validación.
+    </div>
 
-  <!-- FONDO FIJO Y SUTIL (bg-ribs.svg) SIN PARALLAX -->
-  <div class="ambient-bg" aria-hidden="true">
-    <img src="assets/bg-ribs.svg" alt="" class="ambient-ribs-img" />
-  </div>
+    <!-- FONDO FIJO Y SUTIL (bg-ribs.svg) SIN PARALLAX -->
+    <div class="ambient-bg" aria-hidden="true">
+      <img src="assets/bg-ribs.svg" alt="" class="ambient-ribs-img" />
+    </div>
 
-  <!-- =========================================================
+    <!-- =========================================================
        1. NAVBAR + HERO CON EXPANSIÓN DE MARCO (CLIP-PATH / SCALE REVEAL)
        ========================================================= -->
-  <header class="hero-wrapper" id="inicio">
-    <div class="hero-frame" id="hero-frame">
-      <!-- Contenedor de vídeo que nace ligeramente contraído y con bordes redondeados y se expande -->
-      <div class="hero-media-reveal" id="hero-media-reveal">
-        <video 
-          autoplay 
-          muted 
-          loop 
-          playsinline 
-          poster="assets/urban-traffic-poster.jpg"
-          class="hero-bg-media"
-        >
-          <source src="assets/urban-traffic.mp4" type="video/mp4">
-        </video>
-        <div class="hero-slate-overlay"></div>
-      </div>
+    <header class="hero-wrapper" id="inicio">
+      <div class="hero-frame" id="hero-frame">
+        <!-- Contenedor de vídeo que nace ligeramente contraído y con bordes redondeados y se expande -->
+        <div class="hero-media-reveal" id="hero-media-reveal">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="assets/urban-traffic-poster.jpg"
+            class="hero-bg-media"
+          >
+            <source src="assets/urban-traffic.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-slate-overlay"></div>
+        </div>
 
-      <nav class="navbar">
-        <div class="container nav-inner">
-          <a href="#inicio" class="brand-logo" aria-label="Grupo Setex">
-            <img src="assets/logo-letras-blancas.png" alt="">
-          </a>
-
-          <button class="mock-menu-toggle" type="button" aria-controls="mock-menu" aria-expanded="false">Menú</button>
-          <ul id="mock-menu" class="nav-menu">
-            <!-- Desplegable 1: Grupo Setex -->
-            <li class="nav-item has-dropdown">
-              <a href="#nosotros" class="nav-link-trigger" aria-haspopup="true" aria-expanded="false">
-                <span>Grupo Setex</span>
-                <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </a>
-              <div class="nav-dropdown-glass">
-                <a href="quienes-somos.html" class="dropdown-item">Sobre nosotros</a>
-                <a href="donde-operamos.html" class="dropdown-item">Dónde operamos</a>
-                <a href="sostenibilidad.html" class="dropdown-item">Sostenibilidad y compromiso</a>
-              </div>
-            </li>
-
-            <!-- Desplegable 2: Soluciones -->
-            <li class="nav-item has-dropdown">
-              <a href="#soluciones" class="nav-link-trigger" aria-haspopup="true" aria-expanded="false">
-                <span>Soluciones</span>
-                <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </a>
-              <div class="nav-dropdown-glass">
-                <a href="estacionamiento-regulado.html" class="dropdown-item" >Estacionamiento regulado</a>
-                <a href="grua-municipal.html" class="dropdown-item" >Grúa municipal y custodia</a>
-                <a href="aparcamientos.html" class="dropdown-item" >Aparcamientos</a>
-                <a href="grandes-infraestructuras.html" class="dropdown-item" >Grandes infraestructuras</a>
-                <a href="movilidad-inteligente.html" class="dropdown-item">Movilidad inteligente y ZBE</a>
-                <a href="tecnologia.html" class="dropdown-item">Tecnologías</a>
-              </div>
-            </li>
-
-            <!-- Enlaces directos a página -->
-            <li class="nav-item"><a href="administraciones-publicas.html">Administraciones públicas</a></li>
-            <li class="nav-item"><a href="proveedores.html">Colaboraciones y alianzas</a></li>
-            <li class="nav-item"><a href="empleo.html">Empleo</a></li>
-          </ul>
-
-          <div class="nav-actions">
-            <a href="usuarios.html" class="btn-pill btn-nav-light">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
-              <span>Usuario de los servicios</span>
+        <nav class="navbar">
+          <div class="container nav-inner">
+            <a href="#inicio" class="brand-logo" aria-label="Grupo Setex">
+              <img src="assets/logo-letras-blancas.png" alt="" />
             </a>
-            <a href="#contacto" class="btn-pill btn-nav-green magnetic-pill">
-              <span>Contacto</span>
-              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+
+            <button
+              class="mock-menu-toggle"
+              type="button"
+              aria-controls="mock-menu"
+              aria-expanded="false"
+            >
+              Menú
+            </button>
+            <ul id="mock-menu" class="nav-menu">
+              <!-- Desplegable 1: Grupo Setex -->
+              <li class="nav-item has-dropdown">
+                <a
+                  href="#nosotros"
+                  class="nav-link-trigger"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  <span>Grupo Setex</span>
+                  <svg
+                    class="nav-chevron"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </a>
+                <div class="nav-dropdown-glass">
+                  <a href="quienes-somos.html" class="dropdown-item">Sobre nosotros</a>
+                  <a href="donde-operamos.html" class="dropdown-item">Dónde operamos</a>
+                  <a href="sostenibilidad.html" class="dropdown-item"
+                    >Sostenibilidad y compromiso</a
+                  >
+                </div>
+              </li>
+
+              <!-- Desplegable 2: Soluciones -->
+              <li class="nav-item has-dropdown">
+                <a
+                  href="#soluciones"
+                  class="nav-link-trigger"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  <span>Soluciones</span>
+                  <svg
+                    class="nav-chevron"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </a>
+                <div class="nav-dropdown-glass">
+                  <a href="estacionamiento-regulado.html" class="dropdown-item"
+                    >Estacionamiento regulado</a
+                  >
+                  <a href="grua-municipal.html" class="dropdown-item">Grúa municipal y custodia</a>
+                  <a href="aparcamientos.html" class="dropdown-item">Aparcamientos</a>
+                  <a href="grandes-infraestructuras.html" class="dropdown-item"
+                    >Grandes infraestructuras</a
+                  >
+                  <a href="movilidad-inteligente.html" class="dropdown-item"
+                    >Movilidad inteligente y ZBE</a
+                  >
+                  <a href="tecnologia.html" class="dropdown-item">Tecnologías</a>
+                </div>
+              </li>
+
+              <!-- Enlaces directos a página -->
+              <li class="nav-item">
+                <a href="administraciones-publicas.html">Administraciones públicas</a>
+              </li>
+              <li class="nav-item"><a href="proveedores.html">Colaboraciones y alianzas</a></li>
+              <li class="nav-item"><a href="empleo.html">Empleo</a></li>
+            </ul>
+
+            <div class="nav-actions">
+              <a href="usuarios.html" class="btn-pill btn-nav-light">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Usuario de los servicios</span>
+              </a>
+              <a href="#contacto" class="btn-pill btn-nav-green magnetic-pill">
+                <span>Contacto</span>
+                <span class="arrow" aria-hidden="true"
+                  ><svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <polyline points="14 6 20 12 14 18" /></svg
+                ></span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container hero-center-content">
+          <h1 class="hero-title hero-animate-title">
+            <span class="line-mask"
+              ><span class="line-inner">Gestionamos hoy la movilidad</span></span
+            >
+            <span class="line-mask"
+              ><span class="line-inner text-setex-green">de las ciudades del mañana</span></span
+            >
+          </h1>
+
+          <div class="hero-cta-group hero-animate-cta">
+            <a href="administraciones-publicas.html" class="btn-pill btn-setex-green magnetic-pill">
+              <span>Administraciones públicas</span>
+              <span class="arrow" aria-hidden="true"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" /></svg
+              ></span>
+            </a>
+            <a href="donde-operamos.html" class="btn-pill btn-setex-ghost magnetic-pill">
+              <span>Dónde operamos</span>
+              <span class="arrow" aria-hidden="true"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" /></svg
+              ></span>
             </a>
           </div>
         </div>
-      </nav>
-
-      <div class="container hero-center-content">
-        <h1 class="hero-title hero-animate-title">
-          <span class="line-mask"><span class="line-inner">Gestionamos hoy la movilidad</span></span>
-          <span class="line-mask"><span class="line-inner text-setex-green">de las ciudades del mañana</span></span>
-        </h1>
-
-        <p class="hero-subtitle hero-animate-sub">
-          Más de 40 años desarrollando soluciones de movilidad, estacionamiento y gestión urbana para administraciones públicas y grandes infraestructuras.
-        </p>
-
-        <div class="hero-cta-group hero-animate-cta">
-          <a href="administraciones-publicas.html" class="btn-pill btn-setex-green magnetic-pill">
-            <span>Administraciones públicas</span>
-            <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-          </a>
-          <a href="donde-operamos.html" class="btn-pill btn-setex-ghost magnetic-pill">
-            <span>Dónde operamos</span>
-            <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-          </a>
-        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-  <!-- =========================================================
+    <main>
+      <!-- =========================================================
        2. MANIFIESTO CORPORATIVO (SCRUB TEXT OPACITY)
        ========================================================= -->
-  <section class="manifesto-section" id="nosotros">
-    <div class="container manifesto-container">
-      <p class="scrub-paragraph" id="scrub-manifesto">
-        Grupo Setex es un ecosistema empresarial dedicado a transformar la movilidad urbana mediante tecnología propia y gestión operativa integral. Lideramos servicios de estacionamiento regulado, aparcamientos, control de accesos e intervención en vía pública, creando soluciones inteligentes que hacen las ciudades más eficientes y conectadas dentro y fuera de España.
-      </p>
-      <div class="manifesto-cta reveal-block">
-        <a href="quienes-somos.html" class="btn-pill btn-outline-subtle magnetic-pill">
-          <span>Saber más</span>
-          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
+      <section class="manifesto-section" id="nosotros">
+        <div class="container manifesto-container">
+          <p class="scrub-paragraph" id="scrub-manifesto">
+            Grupo Setex es un ecosistema empresarial dedicado a transformar la movilidad urbana
+            mediante tecnología propia y gestión operativa integral. Lideramos servicios de
+            estacionamiento regulado, aparcamientos, control de accesos e intervención en vía
+            pública, creando soluciones inteligentes que hacen las ciudades más eficientes y
+            conectadas dentro y fuera de España.
+          </p>
+          <div class="manifesto-cta reveal-block">
+            <a href="quienes-somos.html" class="btn-pill btn-outline-subtle magnetic-pill">
+              <span>Saber más</span>
+              <span class="arrow" aria-hidden="true"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" /></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-  <!-- =========================================================
+      <!-- =========================================================
        3. SOLUCIONES PARA CIUDADES QUE AVANZAN (PINNED SCROLL / STICKY STAGE)
        ========================================================= -->
-  <section class="solutions-pinned" id="soluciones">
-    <div class="solutions-sticky-wrapper container">
-      
-      <div class="solutions-top-bar">
-        <div class="solutions-heading-block">
-          <span class="eyebrow-dash reveal-block">RESPUESTAS AL ESPACIO URBANO</span>
-          <h2 class="section-title masked-heading">
-            <span class="line-mask"><span class="line-inner">Soluciones para</span></span>
-            <span class="line-mask"><span class="line-inner text-muted-title">ciudades que avanzan</span></span>
-          </h2>
-          <p class="section-desc reveal-block">
-            Integramos despliegue operativo en calle con plataformas digitales propias para optimizar el tráfico, el estacionamiento y la sostenibilidad urbana.
-          </p>
-        </div>
+      <section class="solutions-pinned" id="soluciones">
+        <div class="solutions-sticky-wrapper container">
+          <div class="solutions-top-bar">
+            <div class="solutions-heading-block">
+              <span class="eyebrow-dash reveal-block">RESPUESTAS AL ESPACIO URBANO</span>
+              <h2 class="section-title masked-heading">
+                <span class="line-mask"><span class="line-inner">Soluciones para</span></span>
+                <span class="line-mask"
+                  ><span class="line-inner text-muted-title">ciudades que avanzan</span></span
+                >
+              </h2>
+              <p class="section-desc reveal-block">
+                Integramos despliegue operativo en calle con plataformas digitales propias para
+                optimizar el tráfico, el estacionamiento y la sostenibilidad urbana.
+              </p>
+            </div>
 
-        <div class="solutions-progress-box reveal-block">
-          <span class="solutions-counter" id="solutions-counter">01 / 05</span>
-          <div class="solutions-dots" id="solutions-dots">
-            <button class="dot-btn is-active" data-index="0" aria-label="Estacionamiento regulado"></button>
-            <button class="dot-btn" data-index="1" aria-label="Aparcamientos"></button>
-            <button class="dot-btn" data-index="2" aria-label="Grúa municipal y custodia"></button>
-            <button class="dot-btn" data-index="3" aria-label="Grandes infraestructuras"></button>
-            <button class="dot-btn" data-index="4" aria-label="Movilidad inteligente y ZBE"></button>
+            <div class="solutions-progress-box reveal-block">
+              <span class="solutions-counter" id="solutions-counter">01 / 05</span>
+              <div class="solutions-dots" id="solutions-dots">
+                <button
+                  class="dot-btn is-active"
+                  data-index="0"
+                  aria-label="Estacionamiento regulado"
+                ></button>
+                <button class="dot-btn" data-index="1" aria-label="Aparcamientos"></button>
+                <button
+                  class="dot-btn"
+                  data-index="2"
+                  aria-label="Grúa municipal y custodia"
+                ></button>
+                <button
+                  class="dot-btn"
+                  data-index="3"
+                  aria-label="Grandes infraestructuras"
+                ></button>
+                <button
+                  class="dot-btn"
+                  data-index="4"
+                  aria-label="Movilidad inteligente y ZBE"
+                ></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="solutions-stage reveal-block">
+            <div class="solutions-media-stack">
+              <div class="solution-media is-active" data-index="0">
+                <img src="assets/parking-regulado-home.jpg" alt="Estacionamiento regulado" />
+              </div>
+              <div class="solution-media" data-index="1">
+                <img
+                  src="assets/aparcamientos-home.jpg"
+                  alt="Aparcamientos subterráneos y en superficie"
+                />
+              </div>
+              <div class="solution-media" data-index="2">
+                <img src="assets/gruas-home.jpg" alt="Grúa municipal y custodia de vehículos" />
+              </div>
+              <div class="solution-media" data-index="3">
+                <img
+                  src="assets/grandes-infraestructuras-home.jpg"
+                  alt="Grandes infraestructuras y nodos intermodales"
+                />
+              </div>
+              <div class="solution-media" data-index="4">
+                <img src="assets/sample-city-night.jpg" alt="ZBE y control de accesos" />
+              </div>
+            </div>
+
+            <div class="solutions-text-stack">
+              <!-- 0. ESTACIONAMIENTO REGULADO -->
+              <article class="solution-item is-active" data-index="0">
+                <div class="solution-icon-badge" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="8"
+                      y="4"
+                      width="12"
+                      height="15"
+                      rx="4"
+                      stroke="#4B6378"
+                      stroke-width="1.85"
+                    />
+                    <line x1="14" y1="19" x2="14" y2="24" stroke="#4B6378" stroke-width="1.85" />
+                    <line x1="10" y1="24" x2="18" y2="24" stroke="#4B6378" stroke-width="1.85" />
+                    <rect
+                      x="11"
+                      y="7.5"
+                      width="6"
+                      height="3.5"
+                      rx="1.5"
+                      stroke="#F5B800"
+                      stroke-width="1.85"
+                    />
+                  </svg>
+                </div>
+                <h3>Estacionamiento regulado</h3>
+                <span class="solution-subtitle">ON-STREET</span>
+                <p>
+                  Digitalizamos el control en superficie mediante parquímetros conectados, pago
+                  móvil y lectura automática de matrículas para agilizar la rotación y la
+                  disponibilidad de plazas.
+                </p>
+                <div class="solution-tags">
+                  <span>Hardware propio</span>
+                  <span>Control OCR</span>
+                  <span>Pago digital</span>
+                </div>
+                <a
+                  href="estacionamiento-regulado.html"
+                  class="btn-pill btn-outline-subtle magnetic-pill"
+                >
+                  <span>Ver solución</span>
+                  <span class="arrow" aria-hidden="true"
+                    ><svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="4" y1="12" x2="20" y2="12" />
+                      <polyline points="14 6 20 12 14 18" /></svg
+                  ></span>
+                </a>
+              </article>
+
+              <!-- 1. APARCAMIENTOS -->
+              <article class="solution-item" data-index="1">
+                <div class="solution-icon-badge" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="5"
+                      y="5"
+                      width="18"
+                      height="18"
+                      rx="5"
+                      stroke="#4B6378"
+                      stroke-width="1.85"
+                    />
+                    <path
+                      d="M11.5 18V10H15C16.6569 10 18 11.1193 18 12.5C18 13.8807 16.6569 15 15 15H11.5"
+                      stroke="#4B6378"
+                      stroke-width="1.85"
+                    />
+                    <line
+                      x1="9.5"
+                      y1="20.2"
+                      x2="18.5"
+                      y2="20.2"
+                      stroke="#F5B800"
+                      stroke-width="1.85"
+                    />
+                  </svg>
+                </div>
+                <h3>Aparcamientos</h3>
+                <span class="solution-subtitle">OFF-STREET Y ROTACIÓN</span>
+                <p>
+                  Explotación integral y modernización tecnológica de aparcamientos subterráneos y
+                  en superficie con guiado plaza a plaza, acceso sin ticket y recarga eléctrica.
+                </p>
+                <div class="solution-tags">
+                  <span>Acceso ticketless</span>
+                  <span>Guiado inteligente</span>
+                  <span>Carga EV</span>
+                </div>
+                <a href="aparcamientos.html" class="btn-pill btn-outline-subtle magnetic-pill">
+                  <span>Ver solución</span>
+                  <span class="arrow" aria-hidden="true"
+                    ><svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="4" y1="12" x2="20" y2="12" />
+                      <polyline points="14 6 20 12 14 18" /></svg
+                  ></span>
+                </a>
+              </article>
+
+              <!-- 2. GRÚA MUNICIPAL Y CUSTODIA -->
+              <article class="solution-item" data-index="2">
+                <div class="solution-icon-badge" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M4 18.5H7.5M12.5 18.5H16.5M21.5 18.5H23.5C24.3 18.5 25 17.8 25 17V14.2C25 13.5 24.7 12.9 24.2 12.4L21.5 10H16.5V18.5"
+                      stroke="#4B6378"
+                      stroke-width="1.85"
+                    />
+                    <circle cx="10" cy="18.5" r="2.3" stroke="#4B6378" stroke-width="1.85" />
+                    <circle cx="19" cy="18.5" r="2.3" stroke="#4B6378" stroke-width="1.85" />
+                    <path d="M5 14.5L13.5 9.5V13" stroke="#F5B800" stroke-width="1.85" />
+                  </svg>
+                </div>
+                <h3>Grúa municipal y custodia</h3>
+                <span class="solution-subtitle">RETIRADA Y DEPÓSITOS</span>
+                <p>
+                  Operativa ágil de retirada de vehículos en vía pública y administración
+                  automatizada de depósitos municipales con trazabilidad completa y atención 24/7.
+                </p>
+                <div class="solution-tags">
+                  <span>Despacho GPS</span>
+                  <span>Trazabilidad 24/7</span>
+                  <span>Depósito digital</span>
+                </div>
+                <a href="grua-municipal.html" class="btn-pill btn-outline-subtle magnetic-pill">
+                  <span>Ver solución</span>
+                  <span class="arrow" aria-hidden="true"
+                    ><svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="4" y1="12" x2="20" y2="12" />
+                      <polyline points="14 6 20 12 14 18" /></svg
+                  ></span>
+                </a>
+              </article>
+
+              <!-- 3. GRANDES INFRAESTRUCTURAS -->
+              <article class="solution-item" data-index="3">
+                <div class="solution-icon-badge" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 13C8.5 7.5 19.5 7.5 24 13" stroke="#4B6378" stroke-width="1.85" />
+                    <path d="M7 13.5V21M14 11V21M21 13.5V21" stroke="#4B6378" stroke-width="1.85" />
+                    <line x1="4" y1="21" x2="24" y2="21" stroke="#4B6378" stroke-width="1.85" />
+                    <path
+                      d="M10.5 7.2C12.8 6 15.2 6 17.5 7.2"
+                      stroke="#F5B800"
+                      stroke-width="1.85"
+                    />
+                  </svg>
+                </div>
+                <h3>Grandes infraestructuras</h3>
+                <span class="solution-subtitle">AEROPUERTOS, ESTACIONES Y RECINTOS</span>
+                <p>
+                  Gestión de flujos de alta capacidad, viales de acceso, bolsas de estacionamiento y
+                  logística terrestre en aeropuertos, estaciones ferroviarias y hospitales.
+                </p>
+                <div class="solution-tags">
+                  <span>Alta capacidad</span>
+                  <span>Flujos intermodales</span>
+                  <span>Control centralizado</span>
+                </div>
+                <a
+                  href="grandes-infraestructuras.html"
+                  class="btn-pill btn-outline-subtle magnetic-pill"
+                >
+                  <span>Ver solución</span>
+                  <span class="arrow" aria-hidden="true"
+                    ><svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="4" y1="12" x2="20" y2="12" />
+                      <polyline points="14 6 20 12 14 18" /></svg
+                  ></span>
+                </a>
+              </article>
+
+              <!-- 4. ZBE Y CONTROL DE ACCESOS -->
+              <article class="solution-item" data-index="4">
+                <div class="solution-icon-badge" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14 4.5L21.5 7.5V13.8C21.5 18.6 18.2 22.3 14 23.8C9.8 22.3 6.5 18.6 6.5 13.8V7.5L14 4.5Z"
+                      stroke="#4B6378"
+                      stroke-width="1.85"
+                    />
+                    <path d="M11 14.2L13.1 16.3L17.3 12" stroke="#F5B800" stroke-width="1.85" />
+                  </svg>
+                </div>
+                <h3>Movilidad inteligente y ZBE</h3>
+                <span class="solution-subtitle">MOVILIDAD SOSTENIBLE</span>
+                <p>
+                  Sistemas de visión artificial, cámaras LPR y sensorización ambiental para proteger
+                  áreas peatonales, gestionar Zonas de Bajas Emisiones y reducir emisiones urbanas.
+                </p>
+                <div class="solution-tags">
+                  <span>Cámaras LPR</span>
+                  <span>Integración DGT</span>
+                  <span>Sostenibilidad</span>
+                </div>
+                <a
+                  href="movilidad-inteligente.html"
+                  class="btn-pill btn-outline-subtle magnetic-pill"
+                >
+                  <span>Ver solución</span>
+                  <span class="arrow" aria-hidden="true"
+                    ><svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="4" y1="12" x2="20" y2="12" />
+                      <polyline points="14 6 20 12 14 18" /></svg
+                  ></span>
+                </a>
+              </article>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="solutions-stage reveal-block">
-        
-        <div class="solutions-media-stack">
-          <div class="solution-media is-active" data-index="0">
-            <img src="assets/parking-regulado-home.jpg" alt="Estacionamiento regulado">
-          </div>
-          <div class="solution-media" data-index="1">
-            <img src="assets/aparcamientos-home.jpg" alt="Aparcamientos subterráneos y en superficie">
-          </div>
-          <div class="solution-media" data-index="2">
-            <img src="assets/gruas-home.jpg" alt="Grúa municipal y custodia de vehículos">
-          </div>
-          <div class="solution-media" data-index="3">
-            <img src="assets/grandes-infraestructuras-home.jpg" alt="Grandes infraestructuras y nodos intermodales">
-          </div>
-          <div class="solution-media" data-index="4">
-            <img src="assets/sample-city-night.jpg" alt="ZBE y control de accesos">
-          </div>
-        </div>
-
-        <div class="solutions-text-stack">
-          
-          <!-- 0. ESTACIONAMIENTO REGULADO -->
-          <article class="solution-item is-active" data-index="0">
-            <div class="solution-icon-badge" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="8" y="4" width="12" height="15" rx="4" stroke="#4B6378" stroke-width="1.85"/>
-                <line x1="14" y1="19" x2="14" y2="24" stroke="#4B6378" stroke-width="1.85"/>
-                <line x1="10" y1="24" x2="18" y2="24" stroke="#4B6378" stroke-width="1.85"/>
-                <rect x="11" y="7.5" width="6" height="3.5" rx="1.5" stroke="#F5B800" stroke-width="1.85"/>
-              </svg>
-            </div>
-            <h3>Estacionamiento regulado</h3>
-            <span class="solution-subtitle">ON-STREET</span>
-            <p>Digitalizamos el control en superficie mediante parquímetros conectados, pago móvil y lectura automática de matrículas para agilizar la rotación y la disponibilidad de plazas.</p>
-            <div class="solution-tags">
-              <span>Hardware propio</span>
-              <span>Control OCR</span>
-              <span>Pago digital</span>
-            </div>
-            <a href="estacionamiento-regulado.html" class="btn-pill btn-outline-subtle magnetic-pill">
-              <span>Ver solución</span>
-              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-            </a>
-          </article>
-
-          <!-- 1. APARCAMIENTOS -->
-          <article class="solution-item" data-index="1">
-            <div class="solution-icon-badge" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="5" width="18" height="18" rx="5" stroke="#4B6378" stroke-width="1.85"/>
-                <path d="M11.5 18V10H15C16.6569 10 18 11.1193 18 12.5C18 13.8807 16.6569 15 15 15H11.5" stroke="#4B6378" stroke-width="1.85"/>
-                <line x1="9.5" y1="20.2" x2="18.5" y2="20.2" stroke="#F5B800" stroke-width="1.85"/>
-              </svg>
-            </div>
-            <h3>Aparcamientos</h3>
-            <span class="solution-subtitle">OFF-STREET Y ROTACIÓN</span>
-            <p>Explotación integral y modernización tecnológica de aparcamientos subterráneos y en superficie con guiado plaza a plaza, acceso sin ticket y recarga eléctrica.</p>
-            <div class="solution-tags">
-              <span>Acceso ticketless</span>
-              <span>Guiado inteligente</span>
-              <span>Carga EV</span>
-            </div>
-            <a href="aparcamientos.html" class="btn-pill btn-outline-subtle magnetic-pill">
-              <span>Ver solución</span>
-              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-            </a>
-          </article>
-
-          <!-- 2. GRÚA MUNICIPAL Y CUSTODIA -->
-          <article class="solution-item" data-index="2">
-            <div class="solution-icon-badge" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 18.5H7.5M12.5 18.5H16.5M21.5 18.5H23.5C24.3 18.5 25 17.8 25 17V14.2C25 13.5 24.7 12.9 24.2 12.4L21.5 10H16.5V18.5" stroke="#4B6378" stroke-width="1.85"/>
-                <circle cx="10" cy="18.5" r="2.3" stroke="#4B6378" stroke-width="1.85"/>
-                <circle cx="19" cy="18.5" r="2.3" stroke="#4B6378" stroke-width="1.85"/>
-                <path d="M5 14.5L13.5 9.5V13" stroke="#F5B800" stroke-width="1.85"/>
-              </svg>
-            </div>
-            <h3>Grúa municipal y custodia</h3>
-            <span class="solution-subtitle">RETIRADA Y DEPÓSITOS</span>
-            <p>Operativa ágil de retirada de vehículos en vía pública y administración automatizada de depósitos municipales con trazabilidad completa y atención 24/7.</p>
-            <div class="solution-tags">
-              <span>Despacho GPS</span>
-              <span>Trazabilidad 24/7</span>
-              <span>Depósito digital</span>
-            </div>
-            <a href="grua-municipal.html" class="btn-pill btn-outline-subtle magnetic-pill">
-              <span>Ver solución</span>
-              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-            </a>
-          </article>
-
-          <!-- 3. GRANDES INFRAESTRUCTURAS -->
-          <article class="solution-item" data-index="3">
-            <div class="solution-icon-badge" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 13C8.5 7.5 19.5 7.5 24 13" stroke="#4B6378" stroke-width="1.85"/>
-                <path d="M7 13.5V21M14 11V21M21 13.5V21" stroke="#4B6378" stroke-width="1.85"/>
-                <line x1="4" y1="21" x2="24" y2="21" stroke="#4B6378" stroke-width="1.85"/>
-                <path d="M10.5 7.2C12.8 6 15.2 6 17.5 7.2" stroke="#F5B800" stroke-width="1.85"/>
-              </svg>
-            </div>
-            <h3>Grandes infraestructuras</h3>
-            <span class="solution-subtitle">AEROPUERTOS, ESTACIONES Y RECINTOS</span>
-            <p>Gestión de flujos de alta capacidad, viales de acceso, bolsas de estacionamiento y logística terrestre en aeropuertos, estaciones ferroviarias y hospitales.</p>
-            <div class="solution-tags">
-              <span>Alta capacidad</span>
-              <span>Flujos intermodales</span>
-              <span>Control centralizado</span>
-            </div>
-            <a href="grandes-infraestructuras.html" class="btn-pill btn-outline-subtle magnetic-pill">
-              <span>Ver solución</span>
-              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-            </a>
-          </article>
-
-          <!-- 4. ZBE Y CONTROL DE ACCESOS -->
-          <article class="solution-item" data-index="4">
-            <div class="solution-icon-badge" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 4.5L21.5 7.5V13.8C21.5 18.6 18.2 22.3 14 23.8C9.8 22.3 6.5 18.6 6.5 13.8V7.5L14 4.5Z" stroke="#4B6378" stroke-width="1.85"/>
-                <path d="M11 14.2L13.1 16.3L17.3 12" stroke="#F5B800" stroke-width="1.85"/>
-              </svg>
-            </div>
-            <h3>Movilidad inteligente y ZBE</h3>
-            <span class="solution-subtitle">MOVILIDAD SOSTENIBLE</span>
-            <p>Sistemas de visión artificial, cámaras LPR y sensorización ambiental para proteger áreas peatonales, gestionar Zonas de Bajas Emisiones y reducir emisiones urbanas.</p>
-            <div class="solution-tags">
-              <span>Cámaras LPR</span>
-              <span>Integración DGT</span>
-              <span>Sostenibilidad</span>
-            </div>
-            <a href="movilidad-inteligente.html" class="btn-pill btn-outline-subtle magnetic-pill">
-              <span>Ver solución</span>
-              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-            </a>
-          </article>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
+      <!-- =========================================================
        4. CIFRAS QUE AVALAN NUESTRA CAPACIDAD (COUNT-UP)
        ========================================================= -->
-  <section class="metrics-section" id="administraciones">
-    <div class="container">
-      <div class="metrics-header">
-        <span class="eyebrow-dash center reveal-block">ESCALA Y SOLVENCIA</span>
-        <h2 class="section-title center masked-heading">
-          <span class="line-mask"><span class="line-inner">Cifras que avalan</span></span>
-          <span class="line-mask"><span class="line-inner text-muted-title">nuestra capacidad</span></span>
-        </h2>
-        <p class="section-desc center reveal-block">
-          Ejemplos ilustrativos de nuestra capacidad; las cifras definitivas están pendientes de confirmación.
-        </p>
-      </div>
+      <section class="metrics-section" id="administraciones">
+        <div class="container">
+          <div class="metrics-header">
+            <span class="eyebrow-dash center reveal-block">ESCALA Y SOLVENCIA</span>
+            <h2 class="section-title center masked-heading">
+              <span class="line-mask"><span class="line-inner">Cifras que avalan</span></span>
+              <span class="line-mask"
+                ><span class="line-inner text-muted-title">nuestra capacidad</span></span
+              >
+            </h2>
+            <p class="section-desc center reveal-block">
+              Ejemplos ilustrativos de nuestra capacidad; las cifras definitivas están pendientes de
+              confirmación.
+            </p>
+          </div>
 
-      <div class="bento-metrics-grid">
-        <div class="metric-card-featured reveal-block">
-          <div class="metric-featured-bottom">
-            <span class="metric-number-lg" data-target="40" data-prefix="+" data-suffix=" años">+40 años</span>
-            <p class="metric-sub-light">de experiencia liderando la movilidad urbana</p>
+          <div class="bento-metrics-grid">
+            <div class="metric-card-featured reveal-block">
+              <div class="metric-featured-bottom">
+                <span class="metric-number-lg" data-target="40" data-prefix="+" data-suffix=" años"
+                  >+40 años</span
+                >
+                <p class="metric-sub-light">de experiencia liderando la movilidad urbana</p>
+              </div>
+            </div>
+
+            <div class="bento-right-grid">
+              <div class="metric-card-clean reveal-block">
+                <span class="metric-number-md" data-target="200" data-prefix="+">+200</span>
+                <p class="metric-label-clean">Municipios y proyectos gestionados</p>
+              </div>
+
+              <div class="metric-card-clean reveal-block">
+                <span class="metric-number-md" data-target="142000" data-prefix="+">+142.000</span>
+                <p class="metric-label-clean">Plazas ORA gestionadas</p>
+              </div>
+
+              <div class="metric-card-clean reveal-block">
+                <span class="metric-number-md" data-target="4">4</span>
+                <p class="metric-label-clean">Certificaciones de ejemplo</p>
+              </div>
+
+              <div class="metric-card-clean reveal-block">
+                <span class="metric-number-md" data-target="70" data-suffix="%">70%</span>
+                <p class="metric-label-clean">Reducción de emisiones CO2 en zonas optimizadas</p>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="bento-right-grid">
-          <div class="metric-card-clean reveal-block">
-            <span class="metric-number-md" data-target="200" data-prefix="+">+200</span>
-            <p class="metric-label-clean">Municipios y proyectos gestionados</p>
-          </div>
-
-          <div class="metric-card-clean reveal-block">
-            <span class="metric-number-md" data-target="142000" data-prefix="+">+142.000</span>
-            <p class="metric-label-clean">Plazas ORA gestionadas</p>
-          </div>
-
-          <div class="metric-card-clean reveal-block">
-            <span class="metric-number-md" data-target="4">4</span>
-            <p class="metric-label-clean">Certificaciones de ejemplo</p>
-          </div>
-
-          <div class="metric-card-clean reveal-block">
-            <span class="metric-number-md" data-target="70" data-suffix="%">70%</span>
-            <p class="metric-label-clean">Reducción de emisiones CO2 en zonas optimizadas</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
+      <!-- =========================================================
        5. CONFÍAN EN NOSOTROS
        ========================================================= -->
-  <section class="partners-banner-section" id="alianzas">
-    <img 
-      src="assets/colaboraciones-alianzas-home.jpg" 
-      alt="" 
-      class="partners-bg-img"
-    />
-    <div class="partners-slate-overlay"></div>
+      <section class="partners-banner-section" id="alianzas">
+        <img src="assets/colaboraciones-alianzas-home.jpg" alt="" class="partners-bg-img" />
+        <div class="partners-slate-overlay"></div>
 
-    <div class="container partners-content">
-      <div class="partners-header">
-        <span class="eyebrow-dash light reveal-block">COLABORACIONES Y ALIANZAS</span>
-        <h2 class="section-title light masked-heading">
-          <span class="line-mask"><span class="line-inner">Confían</span></span>
-          <span class="line-mask"><span class="line-inner">en nosotros</span></span>
-        </h2>
-        <p class="partners-copy reveal-block">
-          Trabajamos junto a empresas líderes e instituciones para impulsar soluciones de <strong>movilidad urbana</strong> de alto impacto. Sumamos capacidad operativa, experiencia en calle y desarrollo tecnológico propio para abrir nuevos mercados en equipo.
+        <div class="container partners-content">
+          <div class="partners-header">
+            <span class="eyebrow-dash light reveal-block">COLABORACIONES Y ALIANZAS</span>
+            <h2 class="section-title light masked-heading">
+              <span class="line-mask"><span class="line-inner">Confían</span></span>
+              <span class="line-mask"><span class="line-inner">en nosotros</span></span>
+            </h2>
+            <p class="partners-copy reveal-block">
+              Trabajamos junto a empresas líderes e instituciones para impulsar soluciones de
+              <strong>movilidad urbana</strong> de alto impacto. Sumamos capacidad operativa,
+              experiencia en calle y desarrollo tecnológico propio para abrir nuevos mercados en
+              equipo.
+            </p>
+          </div>
+        </div>
+
+        <p class="container partners-content pending-partners">
+          Relación de colaboradores pendiente de confirmación.
         </p>
-      </div>
-    </div>
-
-    <p class="container partners-content pending-partners">Relación de colaboradores pendiente de confirmación.</p>
-    <div class="partners-marquee-wrapper" tabindex="0" role="region" aria-label="Colaboradores de ejemplo. Desplázate con las flechas o arrastra para ver más.">
-      <div class="partners-marquee-track">
-        <div class="partners-marquee-group">
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">DGT</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Ayuntamiento de Madrid</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Smart Mobility Lab</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Infraestructuras Urbanas</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Red Ciudades Inteligentes</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Tech Parking Partners</span></div>
+        <div
+          class="partners-marquee-wrapper"
+          tabindex="0"
+          role="region"
+          aria-label="Colaboradores de ejemplo. Desplázate con las flechas o arrastra para ver más."
+        >
+          <div class="partners-marquee-track">
+            <div class="partners-marquee-group">
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">DGT</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Ayuntamiento de Madrid</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Smart Mobility Lab</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Infraestructuras Urbanas</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Red Ciudades Inteligentes</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Tech Parking Partners</span>
+              </div>
+            </div>
+            <div class="partners-marquee-group" aria-hidden="true">
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">DGT</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Ayuntamiento de Madrid</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Smart Mobility Lab</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Infraestructuras Urbanas</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Red Ciudades Inteligentes</span>
+              </div>
+              <div class="partner-glass-card">
+                <span class="partner-logo-placeholder">Tech Parking Partners</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="partners-marquee-group" aria-hidden="true">
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">DGT</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Ayuntamiento de Madrid</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Smart Mobility Lab</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Infraestructuras Urbanas</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Red Ciudades Inteligentes</span></div>
-          <div class="partner-glass-card"><span class="partner-logo-placeholder">Tech Parking Partners</span></div>
+
+        <div class="container partners-content">
+          <div class="partners-cta-bottom reveal-block">
+            <a href="proveedores.html" class="btn-pill btn-glass-white magnetic-pill">
+              <span>Conecta con nosotros</span>
+              <span class="arrow" aria-hidden="true"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" /></svg
+              ></span>
+            </a>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <div class="container partners-content">
-      <div class="partners-cta-bottom reveal-block">
-        <a href="proveedores.html" class="btn-pill btn-glass-white magnetic-pill">
-          <span>Conecta con nosotros</span>
-          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
+      <!-- =========================================================
        6. BANNER CTA + FOOTER CORPORATIVO GRUPO SETEX
        ========================================================= -->
-  <section class="cta-banner-wrapper" id="contacto">
-    <div class="container">
-      <div class="cta-slate-box reveal-block">
-        <h2 class="cta-box-title masked-heading">
-          <span class="line-mask"><span class="line-inner">Soluciones inteligentes para la</span></span>
-          <span class="line-mask"><span class="line-inner">movilidad urbana</span></span>
-        </h2>
-        <a href="contacto.html" class="btn-pill btn-setex-green magnetic-pill">
-          <span>Contáctanos</span>
-          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
+      <section class="cta-banner-wrapper" id="contacto">
+        <div class="container">
+          <div class="cta-slate-box reveal-block">
+            <h2 class="cta-box-title masked-heading">
+              <span class="line-mask"
+                ><span class="line-inner">Soluciones inteligentes para la</span></span
+              >
+              <span class="line-mask"><span class="line-inner">movilidad urbana</span></span>
+            </h2>
+            <a href="contacto.html" class="btn-pill btn-setex-green magnetic-pill">
+              <span>Contáctanos</span>
+              <span class="arrow" aria-hidden="true"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <polyline points="14 6 20 12 14 18" /></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col-brand">
+          <a href="#inicio" class="brand-logo footer-logo" aria-label="Grupo Setex">
+            <img src="assets/logo-letras-setex.png" alt="" />
+          </a>
+          <p class="footer-desc">
+            Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del
+            espacio urbano.
+          </p>
+          <a
+            href="administraciones-publicas.html#documentacion"
+            class="btn-pill btn-slate-sm magnetic-pill"
+          >
+            <span>Documentación corporativa</span>
+            <span class="arrow" aria-hidden="true"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <polyline points="14 6 20 12 14 18" /></svg
+            ></span>
+          </a>
+        </div>
 
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col-brand">
-        <a href="#inicio" class="brand-logo footer-logo" aria-label="Grupo Setex">
-          <img src="assets/logo-letras-setex.png" alt="">
-        </a>
-        <p class="footer-desc">
-          Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.
-        </p>
-        <a href="administraciones-publicas.html#documentacion" class="btn-pill btn-slate-sm magnetic-pill">
-          <span>Documentación corporativa</span>
-          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
-        </a>
+        <div class="footer-col">
+          <h4>Soluciones</h4>
+          <ul>
+            <li><a href="estacionamiento-regulado.html">Estacionamiento regulado</a></li>
+            <li><a href="aparcamientos.html">Aparcamientos</a></li>
+            <li><a href="grua-municipal.html">Grúa municipal y custodia</a></li>
+            <li><a href="grandes-infraestructuras.html">Grandes infraestructuras</a></li>
+            <li><a href="movilidad-inteligente.html">Movilidad inteligente y ZBE</a></li>
+            <li><a href="tecnologia.html">Tecnologías</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="quienes-somos.html">Grupo Setex</a></li>
+            <li><a href="administraciones-publicas.html">Administraciones públicas</a></li>
+            <li><a href="proveedores.html">Colaboraciones y alianzas</a></li>
+            <li><a href="empleo.html">Trabaja con nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atención y Calidad</h4>
+          <p class="footer-small-text">
+            Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad
+            en cada municipio.
+          </p>
+        </div>
       </div>
 
-      <div class="footer-col">
-        <h4>Soluciones</h4>
-        <ul>
-          <li><a href="estacionamiento-regulado.html" >Estacionamiento regulado</a></li>
-          <li><a href="aparcamientos.html" >Aparcamientos</a></li>
-          <li><a href="grua-municipal.html" >Grúa municipal y custodia</a></li>
-          <li><a href="grandes-infraestructuras.html" >Grandes infraestructuras</a></li>
-          <li><a href="movilidad-inteligente.html">Movilidad inteligente y ZBE</a></li>
-          <li><a href="tecnologia.html">Tecnologías</a></li>
-        </ul>
+      <div class="container footer-bottom">
+        <p>© 2026 Grupo Setex. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="aviso-legal.html">Aviso Legal</a>
+          <a href="politica-privacidad.html">Política de Privacidad</a>
+          <a href="politica-cookies.html">Política de Cookies</a>
+        </div>
       </div>
+    </footer>
 
-      <div class="footer-col">
-        <h4>Empresa</h4>
-        <ul>
-          <li><a href="quienes-somos.html">Grupo Setex</a></li>
-          <li><a href="administraciones-publicas.html">Administraciones públicas</a></li>
-          <li><a href="proveedores.html">Colaboraciones y alianzas</a></li>
-          <li><a href="empleo.html">Trabaja con nosotros</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Atención y Calidad</h4>
-        <p class="footer-small-text">
-          Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.
-        </p>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>© 2026 Grupo Setex. Todos los derechos reservados.</p>
-      <div class="footer-legal">
-        <a href="aviso-legal.html">Aviso Legal</a>
-        <a href="politica-privacidad.html">Política de Privacidad</a>
-        <a href="politica-cookies.html">Política de Cookies</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lenis Smooth Scroll + GSAP + ScrollTrigger -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/maquetas.js"></script>
-  <script src="js/inicio.js"></script>
-</body>
+    <!-- Lenis Smooth Scroll + GSAP + ScrollTrigger -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/maquetas.js"></script>
+    <script src="js/inicio.js"></script>
+  </body>
 </html>
