@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b7389">
+  <meta name="description" content="Consulta los servicios de estacionamiento, aparcamiento y grúa por municipio.">
+  <title>Servicios para usuarios | Grupo Setex</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/interiores.css">
+  <link rel="stylesheet" href="css/aviso.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="user">
+  <div class="draft-notice">Maqueta de presentación: la información y las cifras son inventadas o están pendientes de validación.</div>
+  <div id="app"><header class="site-header" id="site-header">
+    <a href="index.html" class="brand" aria-label="Grupo Setex, inicio"><img class="brand-symbol" src="assets/logo-letras-setex.png" alt=""></a>
+    <button class="menu-toggle" type="button" aria-label="Menú" aria-controls="main-nav" aria-expanded="false">Menú</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <div class="nav-group nav-profile"><a class="nav-link" href="quienes-somos.html">Grupo Setex</a><button class="nav-link" type="button" aria-label="Secciones de Grupo Setex" aria-expanded="false"><span class="chevron">⌄</span></button><div class="dropdown"><a class="" href="quienes-somos.html">Sobre nosotros</a><a class="" href="donde-operamos.html">Dónde operamos</a><a class="" href="sostenibilidad.html">Sostenibilidad y compromiso</a></div></div>
+      <div class="nav-group nav-profile"><a class="nav-link" href="index.html#soluciones">Soluciones</a><button class="nav-link" type="button" aria-label="Secciones de Soluciones" aria-expanded="false"><span class="chevron">⌄</span></button><div class="dropdown"><a class="" href="estacionamiento-regulado.html">Estacionamiento regulado</a><a class="" href="aparcamientos.html">Aparcamientos</a><a class="" href="grua-municipal.html">Grúa municipal y custodia</a><a class="" href="grandes-infraestructuras.html">Grandes infraestructuras</a><a class="" href="movilidad-inteligente.html">Movilidad inteligente y ZBE</a><a class="" href="tecnologia.html">Tecnologías</a></div></div>
+      <a class="nav-link" href="administraciones-publicas.html">Administraciones públicas</a>
+      <a class="nav-link" href="proveedores.html">Colaboraciones y alianzas</a>
+      <a class="nav-link" href="empleo.html">Empleo</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-user" href="usuarios.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Usuario de los servicios</span></a>
+      <a class="header-contact" href="contacto.html">Contacto →</a>
+    </div>
+  </header><main tabindex="-1"><section class="page-hero compact"><div class="page-hero-content"><h1>Accede a los servicios de movilidad de tu ciudad</h1><p>Selecciona un servicio y una ciudad para consultar la información y acceder al portal correspondiente.</p></div></section>
+  <section class="section"><div class="container"><div class="user-service-tools"><div class="user-service-filters" role="group" aria-label="Filtrar por servicio"><button type="button" class="tab-button active" data-user-filter="all" aria-pressed="true">Todos</button><button type="button" class="tab-button " data-user-filter="ora" aria-pressed="false">Estacionamiento regulado</button><button type="button" class="tab-button " data-user-filter="parking" aria-pressed="false">Aparcamientos</button><button type="button" class="tab-button " data-user-filter="tow" aria-pressed="false">Grúa municipal</button></div><form class="search-box user-city-search" data-user-search><input aria-label="Buscar ciudad" placeholder="Introduce ciudad o zona"><button class="button" type="submit">Buscar →</button></form></div><p class="user-search-status" id="user-search-status" role="status" aria-live="polite"></p><div class="user-service-map">
+    <div class="user-map-panel"><div class="user-map-title"><span>MAPA DE SERVICIOS</span><strong>España</strong></div><div class="map-art user-map-canvas"><span class="map-label">Ubicaciones de muestra</span><button type="button" class="user-map-marker is-selected" style="left:57%;top:45%" data-user-site="madrid" aria-label="Seleccionar Madrid" aria-pressed="true"><span></span></button><button type="button" class="user-map-marker " style="left:31%;top:27%" data-user-site="vigo" aria-label="Seleccionar Vigo" aria-pressed="false"><span></span></button><button type="button" class="user-map-marker " style="left:42%;top:42%" data-user-site="ciudad-rodrigo" aria-label="Seleccionar Ciudad Rodrigo" aria-pressed="false"><span></span></button></div><div class="user-site-list" aria-label="Selecciona una ciudad"><button type="button" class="user-site-option is-selected" data-user-site="madrid" aria-pressed="true"><strong>Madrid</strong><span>Aparcamientos · Comunidad de Madrid</span></button><button type="button" class="user-site-option " data-user-site="vigo" aria-pressed="false"><strong>Vigo</strong><span>Grúa municipal · Galicia</span></button><button type="button" class="user-site-option " data-user-site="ciudad-rodrigo" aria-pressed="false"><strong>Ciudad Rodrigo</strong><span>Estacionamiento regulado · Castilla y León</span></button></div></div>
+    <article class="result-card user-service-details" id="user-service-details" data-selected-site="madrid">
+      <span class="globe-kicker">Aparcamientos</span><h2 id="location-title">Madrid · Aparcamiento Miguel Hernández</h2>
+      <p id="location-copy">Av. de la Albufera, 300, Puente de Vallecas, 28018 Madrid. Consulta información del aparcamiento y accede al portal del servicio.</p>
+      <div class="user-service-actions"><a class="button button-green" href="usuarios.html?service=parking">Portal del servicio →</a></div>
+    </article>
+  </div></div></section>
+  <section class="section section-pale"><div class="container"><div class="user-faq-heading"><h2>Preguntas frecuentes</h2><span id="faq-service-label">Madrid · Aparcamientos</span></div><div class="faq-list" id="user-faq-list"><div class="faq-item"><button class="faq-question">¿Cómo consultar tarifas y horarios?</button><div class="faq-answer">Para obtener información actualizada, accede al portal del servicio de tu municipio.</div></div><div class="faq-item"><button class="faq-question">¿Cómo contratar un abono?</button><div class="faq-answer">Para obtener información actualizada, accede al portal del servicio de tu municipio.</div></div></div><div class="user-service-actions user-faq-actions" id="user-faq-actions"><a class="button button-green" href="usuarios.html?service=parking">Portal del servicio →</a></div></div></section><section class="cta-section"><div class="container"><div class="cta-band"><h2>Soluciones inteligentes para la<br class="cta-break"> movilidad urbana</h2><a class="button button-green" href="contacto.html"><span>Contáctanos</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span></a></div></div></section></main><footer class="site-footer"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="brand" aria-label="Grupo Setex, inicio"><img class="brand-symbol" src="assets/logo-letras-setex.png" alt=""></a><p>Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.</p><a class="button button-outline button-small" href="dossier-corporativo.html">Descargar dosier (pendiente) →</a></div>
+    <div class="footer-col"><h4>Soluciones</h4><a class="" href="estacionamiento-regulado.html">Estacionamiento regulado</a><a class="" href="aparcamientos.html">Aparcamientos</a><a class="" href="grua-municipal.html">Grúa municipal y custodia</a><a class="" href="grandes-infraestructuras.html">Grandes infraestructuras</a><a class="" href="movilidad-inteligente.html">Movilidad inteligente y ZBE</a><a class="" href="tecnologia.html">Tecnologías</a></div>
+    <div class="footer-col"><h4>Empresa</h4><a class="" href="quienes-somos.html">Grupo Setex</a><a class="" href="administraciones-publicas.html">Administraciones públicas</a><a class="" href="proveedores.html">Colaboraciones y alianzas</a><a class="" href="empleo.html">Trabaja con nosotros</a><a class="" href="contacto.html">Contacto</a></div>
+    <div class="footer-col"><h4>Atención y Calidad</h4><p>Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.</p></div>
+  </div><div class="footer-bottom"><p>© 2026 Grupo Setex. Todos los derechos reservados.</p><div class="footer-legal"><a class="" href="aviso-legal.html">Aviso Legal</a><a class="" href="politica-privacidad.html">Política de Privacidad</a><a class="" href="politica-cookies.html">Política de Cookies</a></div></div></div></footer><button type="button" class="back-to-top" aria-label="Volver al inicio de la página" hidden>↑ <span>Volver arriba</span></button></div>
+</body>
+</html>

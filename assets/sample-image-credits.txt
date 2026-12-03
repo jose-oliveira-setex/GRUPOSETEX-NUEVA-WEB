@@ -1,0 +1,17 @@
+Fotografias de muestra de Pexels. Son ilustrativas y no identifican instalaciones ni personal de Setex.
+Licencia: https://www.pexels.com/license/
+
+sample-city-parking.jpg: Erik Mclean
+https://www.pexels.com/photo/cars-parked-on-the-side-of-a-street-in-city-12654931/
+sample-garage.jpg: Jakub Zerdzicki
+https://www.pexels.com/photo/modern-underground-parking-garage-interior-31462219/
+sample-tow-truck.jpg: Jonathan Reynaga
+https://www.pexels.com/photo/a-car-on-a-tow-truck-17429097/
+sample-team.jpg: Ketut Subiyanto
+https://www.pexels.com/photo/office-workers-at-a-meeting-4623486/
+sample-airport.jpg: BI ravencrow
+https://www.pexels.com/photo/modern-airport-terminal-with-futuristic-architecture-38036132/
+sample-technology.jpg: Alfredo Lau-Tam
+https://www.pexels.com/photo/professional-focused-on-data-analysis-in-office-37828832/
+sample-city-night.jpg: Magda Ehlers
+https://www.pexels.com/photo/aerial-night-view-of-city-traffic-and-highrise-35295981/

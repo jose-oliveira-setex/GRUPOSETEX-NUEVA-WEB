@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ribGradSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4B6378" stop-opacity="0.045"/>
+      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#7AB82A" stop-opacity="0.025"/>
+    </linearGradient>
+    <radialGradient id="softCenterGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="#ffffff"/>
+
+  <g fill="none" stroke="url(#ribGradSoft)" stroke-width="1.35">
+    <path d="M -120 140 Q 360 40, 760 220 T 1580 160"/>
+    <path d="M -120 230 Q 380 130, 780 310 T 1580 250"/>
+    <path d="M -120 320 Q 400 220, 800 400 T 1580 340"/>
+    <path d="M -120 410 Q 420 310, 820 490 T 1580 430"/>
+    <path d="M -120 500 Q 440 400, 840 580 T 1580 520"/>
+    <path d="M -120 590 Q 460 490, 860 670 T 1580 610"/>
+    <path d="M -120 680 Q 480 580, 880 760 T 1580 700"/>
+    <path d="M -120 770 Q 500 670, 900 850 T 1580 790"/>
+  </g>
+
+  <rect width="1440" height="900" fill="url(#softCenterGlow)"/>
+</svg>

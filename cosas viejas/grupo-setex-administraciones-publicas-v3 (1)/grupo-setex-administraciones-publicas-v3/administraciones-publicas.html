@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administraciones Públicas — Grupo Setex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- FONDO FIJO Y SUTIL (bg-ribs.svg) IDÉNTICO A INICIO V11 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <img src="bg-ribs.svg" alt="" class="ambient-ribs-img" />
+  </div>
+
+  <!-- =========================================================
+       1. NAVBAR + HERO LIMPIO SIN FONDO (SOLO TÍTULO Y BOTONES)
+       ========================================================= -->
+  <header class="hero-wrapper-clean has-hero-bg" id="inicio-admin">
+    <div class="hero-media-reveal" id="hero-media-reveal" aria-hidden="true">
+      <img
+        src="hero-parking-3d.jpg"
+        alt=""
+        class="hero-bg-media"
+      />
+      <div class="hero-white-fade-overlay"></div>
+    </div>
+
+    <nav class="navbar navbar-light-page">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-logo" aria-label="Grupo Setex">
+          <span class="logo-mark">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M6 12C6 8.68629 8.68629 6 12 6H24L20 12H12V14H20C23.3137 14 26 16.6863 26 20C26 23.3137 23.3137 26 20 26H8L12 20H20V18H12C8.68629 18 6 15.3137 6 12Z" fill="#7AB82A"/>
+            </svg>
+          </span>
+          <span class="logo-text dark">GRUPO <strong>SETEX</strong></span>
+        </a>
+
+        <ul class="nav-menu nav-menu-dark">
+          <li class="nav-item has-dropdown">
+            <a href="sobre-nosotros.html" class="nav-link-trigger" aria-haspopup="true" aria-expanded="false">
+              <span>Grupo Setex</span>
+              <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+            <div class="nav-dropdown-glass nav-dropdown-light" role="menu">
+              <a href="sobre-nosotros.html" class="dropdown-item" role="menuitem">Sobre nosotros</a>
+              <a href="donde-operamos.html" class="dropdown-item" role="menuitem">Dónde operamos</a>
+              <a href="sostenibilidad-compromiso.html" class="dropdown-item" role="menuitem">Sostenibilidad y compromiso</a>
+            </div>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <a href="index.html#soluciones" class="nav-link-trigger" aria-haspopup="true" aria-expanded="false">
+              <span>Soluciones</span>
+              <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+            <div class="nav-dropdown-glass nav-dropdown-light" role="menu">
+              <a href="index.html#soluciones" class="dropdown-item" role="menuitem">Estacionamiento regulado</a>
+              <a href="index.html#soluciones" class="dropdown-item" role="menuitem">Grúa municipal y custodia</a>
+              <a href="index.html#soluciones" class="dropdown-item" role="menuitem">Aparcamientos</a>
+              <a href="index.html#soluciones" class="dropdown-item" role="menuitem">Grandes infraestructuras</a>
+              <a href="index.html#soluciones" class="dropdown-item" role="menuitem">ZBE y control de accesos</a>
+            </div>
+          </li>
+
+          <li class="nav-item is-current"><a href="administraciones-publicas.html" aria-current="page">Administraciones públicas</a></li>
+          <li class="nav-item"><a href="colaboraciones-alianzas.html">Colaboraciones y alianzas</a></li>
+          <li class="nav-item"><a href="empleo.html">Empleo</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Usuario</span>
+          </a>
+          <a href="#contacto" class="btn-pill btn-setex-green magnetic-pill">
+            <span>Contacto</span>
+            <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container hero-clean-content">
+      <h1 class="hero-title-clean hero-animate-title">
+        <span class="line-mask"><span class="line-inner">Solvencia técnica, jurídica y</span></span>
+        <span class="line-mask"><span class="line-inner">operativa para administraciones públicas</span></span>
+      </h1>
+
+      <p class="hero-subtitle-clean hero-animate-sub">
+        Desde el inicio colaboramos con ayuntamientos y organismos públicos para impulsar una movilidad más eficiente y sostenible.
+      </p>
+
+      <div class="hero-cta-group hero-animate-cta">
+        <a href="#documentacion" class="btn-pill btn-setex-green magnetic-pill">
+          <span>Dossier corporativo</span>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        </a>
+        <a href="#solvencia" class="btn-pill btn-outline-subtle magnetic-pill">
+          <span>contactar</span>
+          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. SOLVENCIA ACREDITADA (TÍTULO EN UNA LÍNEA + TABS + SPLIT + MÉTRICAS)
+       ========================================================= -->
+  <section class="solvency-section" id="solvencia">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow-dash center reveal-block">GARANTÍA INSTITUCIONAL</span>
+        <h2 class="section-title single-line center masked-heading">
+          <span class="line-mask"><span class="line-inner">Solvencia <span class="text-muted-title">acreditada</span></span></span>
+        </h2>
+        <p class="section-desc center reveal-block">
+          Aportamos respaldo económico, rigor jurídico y medios propios para garantizar la continuidad y excelencia en cada contrato público.
+        </p>
+      </div>
+
+
+
+      <!-- Bloque superior: La solvencia es un aval -->
+      <div class="split-feature-grid reveal-block">
+        <div class="split-text-col">
+          <h3 class="split-title" id="tab-title">Experiencia acumulada</h3>
+          <p class="split-copy" id="tab-copy-1">
+            En Grupo Setex entendemos la colaboración público-privada desde el máximo rigor técnico y administrativo. Contamos con las clasificaciones empresariales más exigentes para ejecutar contratos de servicios y concesiones de obra o servicio público en municipios de cualquier escala.
+          </p>
+          <p class="split-copy" id="tab-copy-2">
+            Nuestro equipo jurídico y de licitaciones acompaña a cada entidad desde el diseño de pliegos y ordenanzas hasta la implantación operativa y el seguimiento continuo de indicadores de calidad (KPIs).
+          </p>
+          
+        </div>
+
+        <div class="split-visual-card">
+          <img
+            id="tab-image"
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+            alt="Infraestructura administrativa y gestión urbana"
+          />
+         
+        </div>
+      </div>
+
+      <!-- Fila intermedia: 4 KPIs operativos + bloque Calidad Total -->
+      <div class="solvency-kpi-row">
+        <div class="kpi-quad-grid">
+          <div class="metric-card-clean reveal-block">
+            <span class="metric-number-md" data-target="4000000" data-prefix="+">0</span>
+            <p class="metric-label-clean">Multas y expedientes tramitados al año</p>
+          </div>
+          <div class="metric-card-clean reveal-block">
+            <span class="metric-number-md" data-target="400000" data-prefix="+">0</span>
+            <p class="metric-label-clean">Gestiones de depósitos y custodia al año</p>
+          </div>
+          <div class="metric-card-clean reveal-block">
+            <span class="metric-number-md" data-target="600000" data-prefix="+">0</span>
+            <p class="metric-label-clean">Denuncias y notificaciones gestionadas al año</p>
+          </div>
+          <div class="metric-card-clean reveal-block">
+            <span class="metric-number-md" data-target="2000000" data-prefix="+">0</span>
+            <p class="metric-label-clean">Comunicaciones y cartas emitidas al año</p>
+          </div>
+        </div>
+
+        <div class="quality-total-card reveal-block">
+          <h3>Cifras clave</h3>
+          <p>
+            Integramos protocolos auditados de atención ciudadana, transparencia recaudatoria y trazabilidad documental en tiempo real, minimizando la carga administrativa para los técnicos municipales.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bloque inferior invertido: Visual + Solvencia acreditada -->
+      <div class="split-feature-grid split-reversed reveal-block">
+        <div class="split-visual-card">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85"
+            alt="Seguridad jurídica y auditoría de procesos"
+          />
+         
+        </div>
+
+        <div class="split-text-col">
+          <h3 class="split-title">Cobertura territoria</h3>
+          <p class="split-copy">
+            Disponemos de estructura financiera sólida, planes de continuidad de negocio y sistemas certificados de seguridad de la información (ENS e ISO 27001) para operar servicios críticos de la administración local.
+          </p>
+          <p class="split-copy">
+            Cada proyecto cuenta con dirección técnica dedicada, plataformas interoperables con las bases de datos municipales y reporte transparente de actividad.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. CERTIFICACIONES Y POLÍTICAS CORPORATIVAS (TÍTULO EN UNA LÍNEA)
+       ========================================================= -->
+  <section class="certifications-section" id="certificaciones">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow-dash center reveal-block">NORMATIVA Y ESTÁNDARES</span>
+        <h2 class="section-title single-line center masked-heading">
+          <span class="line-mask"><span class="line-inner">Certificaciones <span class="text-muted-title">y políticas de calidad</span></span></span>
+        </h2>
+        <p class="section-desc center reveal-block">
+          Nuestros sistemas de gestión están auditados bajo normas internacionales para garantizar calidad, respeto ambiental, seguridad vial y protección de datos.
+        </p>
+      </div>
+
+      <div class="cert-grid">
+        <!-- ISO 9001 -->
+        <article class="cert-card reveal-block">
+          <div class="cert-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+          <h3>Certificado ISO 9001:2015</h3>
+          <p>
+            Sistema de Gestión de la Calidad certificado para el diseño, implantación y explotación de servicios de estacionamiento regulado, grúa y control de accesos.
+          </p>
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <span>Ver certificación</span>
+            <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          </a>
+        </article>
+
+        <!-- ISO 14001 / EMAS -->
+        <article class="cert-card reveal-block">
+          <div class="cert-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <h3>Certificado ISO 14001</h3>
+          <p>
+            Gestión ambiental orientada a la reducción de huella de carbono, flotas de bajas emisiones y optimización energética en todas nuestras operaciones urbanas.
+          </p>
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <span>Ver certificación</span>
+            <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          </a>
+        </article>
+
+        <!-- ISO 39001 -->
+        <article class="cert-card reveal-block">
+          <div class="cert-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <h3>Certificado ISO 45001</h3>
+          <p>
+            Gestión de la Seguridad Vial enfocada a prevenir riesgos en vía pública y proteger tanto a nuestros equipos operativos como a peatones y conductores.
+          </p>
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <span>Ver certificación</span>
+            <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          </a>
+        </article>
+
+        <!-- ISO 27001 -->
+        <article class="cert-card reveal-block">
+          <div class="cert-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3>Certificado ISO 27001</h3>
+          <p>
+            Seguridad de la información, ciberseguridad y cumplimiento estricto del Esquema Nacional de Seguridad (ENS) y RGPD en el tratamiento de datos ciudadanos.
+          </p>
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <span>Ver certificación</span>
+            <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          </a>
+        </article>
+      </div>
+
+      <!-- Filas horizontales de políticas corporativas -->
+      <div class="policy-bars-stack">
+        <div class="policy-bar-item reveal-block">
+          <div class="policy-bar-info">
+            <span class="policy-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </span>
+            <span>Política de responsabilidad corporativa de Grupo Setex</span>
+          </div>
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <span>Ver Política</span>
+            <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          </a>
+        </div>
+
+        <div class="policy-bar-item reveal-block">
+          <div class="policy-bar-info">
+            <span class="policy-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </span>
+            <span>Política de calidad, prevención y medioambiente de Grupo Setex</span>
+          </div>
+          <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+            <span>Ver Política</span>
+            <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CASOS DE ÉXITO EN ADMINISTRACIONES PÚBLICAS (TÍTULO EN UNA LÍNEA)
+       ========================================================= -->
+  <section class="cases-section" id="casos-exito">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow-dash center reveal-block">EXPERIENCIA REAL EN MUNICIPIOS</span>
+        <h2 class="section-title single-line center masked-heading">
+          <span class="line-mask"><span class="line-inner">Casos <span class="text-muted-title">de éxito</span></span></span>
+        </h2>
+        <p class="section-desc center reveal-block">
+          Proyectos implantados junto a ayuntamientos y áreas metropolitanas con resultados medibles en rotación, recaudación y calidad ambiental.
+        </p>
+      </div>
+
+      <div class="cases-stack">
+        <!-- Caso 1 -->
+        <article class="case-row-card reveal-block">
+          <div class="case-media-box">
+            <img
+              src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1100&q=85"
+              alt="Gestión integral del estacionamiento regulado en Madrid"
+            />
+          </div>
+          <div class="case-content-box">
+            <span class="case-city-badge">MADRID · ESTACIONAMIENTO REGULADO</span>
+            <h3>Gestión integral y digitalización del SER</h3>
+            <p>
+              Despliegue de parquímetros inteligentes conectados, control automatizado mediante vehículos de lectura OCR e integración con plataformas digitales de pago para optimizar más de 60.000 plazas en superficie.
+            </p>
+            <ul class="case-highlights">
+              <li>Reducción del 32% en tráfico de agitación</li>
+              <li>Integración en tiempo real con el centro de movilidad municipal</li>
+            </ul>
+            <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill">
+              <span>Ver caso completo</span>
+              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Caso 2 -->
+        <article class="case-row-card reveal-block">
+          <div class="case-media-box">
+            <img
+              src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1100&q=85"
+              alt="Control de accesos y ZBE en Gijón"
+            />
+          </div>
+          <div class="case-content-box">
+            <span class="case-city-badge">GIJÓN · CONTROL DE ACCESOS Y ZBE</span>
+            <h3>Plataforma inteligente de Zonas de Bajas Emisiones</h3>
+            <p>
+              Implantación de pórticos de visión artificial LPR, sensorización de calidad del aire y portal de gestión de autorizaciones ciudadanas para pacificar el centro urbano.
+            </p>
+            <ul class="case-highlights">
+              <li>Conectividad directa con registro ambiental DGT</li>
+              <li>Tramitación automatizada de exenciones y residentes</li>
+            </ul>
+            <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill">
+              <span>Ver caso completo</span>
+              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Caso 3 -->
+        <article class="case-row-card reveal-block">
+          <div class="case-media-box">
+            <img
+              src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1100&q=85"
+              alt="Red de aparcamientos disuasorios y grúa municipal"
+            />
+          </div>
+          <div class="case-content-box">
+            <span class="case-city-badge">ÁREA METROPOLITANA · INTERMODALIDAD</span>
+            <h3>Aparcamientos disuasorios y custodia municipal</h3>
+            <p>
+              Operación integrada de aparcamientos conectados al transporte público y servicio 24/7 de retirada y custodia de vehículos con trazabilidad digital desde el aviso hasta la entrega.
+            </p>
+            <ul class="case-highlights">
+              <li>Acceso ticketless con reconocimiento de matrícula</li>
+              <li>Reducción de tiempos de intervención en vía pública</li>
+            </ul>
+            <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill">
+              <span>Ver caso completo</span>
+              <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. LA TECNOLOGÍA ES EL EJE DE TODOS NUESTROS SERVICIOS (TÍTULO EN UNA LÍNEA)
+       ========================================================= -->
+  <section class="tech-ecosystem-section" id="tecnologia">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow-dash center reveal-block">ECOSISTEMA DIGITAL PROPIO</span>
+        <h2 class="section-title single-line center masked-heading">
+          <span class="line-mask"><span class="line-inner">La tecnología es el eje de todos <span class="text-muted-title">nuestros servicios</span></span></span>
+        </h2>
+        <p class="section-desc center reveal-block">
+          Desarrollamos software y hardware propio para ofrecer a las administraciones públicas control total, interoperabilidad y analítica predictiva de la movilidad.
+        </p>
+      </div>
+
+      <div class="tech-bento-grid">
+        <!-- Plataforma 1 -->
+        <div class="tech-card reveal-block">
+          <div class="tech-card-top">
+            <span class="tech-tag">PLATAFORMA CENTRAL</span>
+            <span class="tech-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </span>
+          </div>
+          <h3>SIGE</h3>
+          <p>Sistema Integral de Gestión del Estacionamiento con cuadro de mando en tiempo real, auditoría financiera y control de ocupación por tramo.</p>
+        </div>
+
+        <!-- Plataforma 2 -->
+        <div class="tech-card reveal-block">
+          <div class="tech-card-top">
+            <span class="tech-tag">MOVILIDAD CIUDADANA</span>
+            <span class="tech-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Telpark / App Ciudadana</h3>
+          <p>Ecosistema móvil para el pago del estacionamiento regulado, reserva de plazas, acceso a aparcamientos y recarga de vehículo eléctrico.</p>
+        </div>
+
+        <!-- Plataforma 3 destacada en azul pizarra -->
+        <div class="tech-card tech-card-featured reveal-block">
+          <div class="tech-card-top">
+            <span class="tech-tag light">VISIÓN ARTIFICIAL</span>
+            <span class="tech-icon light">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+          </div>
+          <h3>IRIS · LPR & ZBE</h3>
+          <p>Motor propio de reconocimiento óptico de matrículas, detección de infracciones en carril bus/carga-descarga y gestión integral de Zonas de Bajas Emisiones.</p>
+        </div>
+
+        <!-- Plataforma 4 -->
+        <div class="tech-card reveal-block">
+          <div class="tech-card-top">
+            <span class="tech-tag">DEPÓSITOS Y GRÚA</span>
+            <span class="tech-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+          </div>
+          <h3>SETEX Depósitos</h3>
+          <p>Trazabilidad completa de retiradas en vía pública mediante geolocalización de grúas, inventario fotográfico y portal web de liberación para el ciudadano.</p>
+        </div>
+
+        <!-- Plataforma 5 -->
+        <div class="tech-card reveal-block">
+          <div class="tech-card-top">
+            <span class="tech-tag">ANALÍTICA URBANA</span>
+            <span class="tech-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </span>
+          </div>
+          <h3>Smart Data Mobility</h3>
+          <p>Analítica avanzada e indicadores ambientales para apoyar a los ayuntamientos en la planificación de ordenanzas y políticas de movilidad sostenible.</p>
+        </div>
+      </div>
+
+      <div class="tech-cta-center reveal-block">
+        <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+          <span>Ver tecnologias</span>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. DOCUMENTACIÓN DESCARGABLE (TÍTULO EN UNA LÍNEA)
+       ========================================================= -->
+  <section class="docs-section" id="documentacion">
+    <div class="container">
+      <div class="docs-header reveal-block">
+        <span class="eyebrow-dash">RECURSOS PARA LICITACIONES</span>
+        <h2 class="section-title single-line masked-heading">
+          <span class="line-mask"><span class="line-inner">Documentación <span class="text-muted-title">descargable</span></span></span>
+        </h2>
+      </div>
+
+      <div class="docs-pills-grid reveal-block">
+        <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill doc-download-btn">
+          <span>Dossier corporativo (PDF)</span>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        </a>
+        <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill doc-download-btn">
+          <span>Memoria de solvencia (PDF)</span>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        </a>
+        <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill doc-download-btn">
+          <span>Catálogo tecnológico (PDF)</span>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        </a>
+        <a href="#contacto" class="btn-pill btn-outline-subtle magnetic-pill doc-download-btn">
+          <span>Certificaciones ISO (ZIP)</span>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. BANNER CTA + FOOTER CORPORATIVO (IDÉNTICO A INICIO V11)
+       ========================================================= -->
+  <section class="cta-banner-wrapper" id="contacto">
+    <div class="container">
+      <div class="cta-slate-box reveal-block">
+        <h2 class="cta-box-title single-line masked-heading">
+          <span class="line-mask"><span class="line-inner">Soluciones inteligentes para la movilidad urbana</span></span>
+        </h2>
+        <a href="mailto:licitaciones@gruposetex.com" class="btn-pill btn-setex-green magnetic-pill">
+          <span>Contáctanos</span>
+          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col-brand">
+        <a href="index.html" class="brand-logo footer-logo">
+          <span class="logo-mark">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <path d="M6 12C6 8.68629 8.68629 6 12 6H24L20 12H12V14H20C23.3137 14 26 16.6863 26 20C26 23.3137 23.3137 26 20 26H8L12 20H20V18H12C8.68629 18 6 15.3137 6 12Z" fill="#7AB82A"/>
+            </svg>
+          </span>
+          <span class="logo-text dark">GRUPO <strong>SETEX</strong></span>
+        </a>
+        <p class="footer-desc">
+          Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.
+        </p>
+        <a href="#documentacion" class="btn-pill btn-outline-subtle magnetic-pill">
+          <span>Dossier corporativo</span>
+          <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Soluciones</h4>
+        <ul>
+          <li><a href="index.html#soluciones">Estacionamiento regulado</a></li>
+          <li><a href="index.html#soluciones">Aparcamientos</a></li>
+          <li><a href="index.html#soluciones">Grúa municipal y custodia</a></li>
+          <li><a href="index.html#soluciones">Grandes infraestructuras</a></li>
+          <li><a href="index.html#soluciones">ZBE y control de accesos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="sobre-nosotros.html">Grupo Setex</a></li>
+          <li><a href="administraciones-publicas.html">Administraciones públicas</a></li>
+          <li><a href="colaboraciones-alianzas.html">Colaboraciones y alianzas</a></li>
+          <li><a href="empleo.html">Trabaja con nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atención y Calidad</h4>
+        <p class="footer-small-text">
+          Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Grupo Setex. Todos los derechos reservados.</p>
+      <div class="footer-legal">
+        <a href="#">Aviso Legal</a>
+        <a href="#">Política de Privacidad</a>
+        <a href="#">Política de Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lenis Smooth Scroll + GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

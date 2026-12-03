@@ -1,0 +1,50 @@
+.mock-menu-toggle { display: none; }
+.btn-pill { padding: 13px 26px; font-size: .9rem; }
+.btn-setex-green { background-color: #7ab82a; border: 1px solid rgba(255,255,255,.16); color: #fff; box-shadow: 0 8px 24px rgba(122,184,42,.28); }
+.btn-setex-green:hover { background-color: #689f21; border-color: rgba(255,255,255,.16); box-shadow: 0 12px 28px rgba(122,184,42,.38); }
+.btn-outline-subtle { padding: 10px 22px; font-size: .85rem; }
+.section-title { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.14; }
+.hero-title-clean { font-size: clamp(2.4rem, 4.6vw, 4.1rem); line-height: 1.1; }
+.cta-banner-wrapper { padding: 110px 0 80px; }
+.cta-box-title { font-size: clamp(1.7rem, 2.8vw, 2.35rem); line-height: 1.22; }
+.cta-slate-box { background: linear-gradient(rgba(18,42,55,.82),rgba(18,42,55,.82)), url("../assets/sample-city-night.jpg") center / cover; }
+.navbar-light-page { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.brand-logo img { display: block; width: 120px; max-width: 100%; height: auto; }
+.brand-logo { flex-shrink: 0; white-space: nowrap; }
+.nav-item > a { white-space: nowrap; }
+.nav-actions .btn-pill { white-space: nowrap; }
+.partners-marquee-wrapper { cursor: grab; scrollbar-width: none; }
+.partners-marquee-wrapper::-webkit-scrollbar { display: none; }
+.partners-marquee-wrapper.is-dragging { cursor: grabbing; user-select: none; }
+.partners-marquee-wrapper .partner-glass-card { user-select: none; }
+.pending-partners { color: white; margin-top: 28px; }
+.footer-legal a, .footer-bottom p { color: #374b5c; }
+.solution-item:not(.is-active) { visibility: hidden; }
+html:not(.js) .solution-item { position: relative; opacity: 1; visibility: visible; transform: none; pointer-events: auto; margin-bottom: 32px; }
+html:not(.js) .solutions-progress-box { display: none; }
+html:not(.js) .solution-media:not(.is-active) { display: none; }
+:focus-visible { outline: 3px solid #76b729; outline-offset: 3px; }
+@media (min-width: 1261px) {
+  .nav-inner { max-width: none; padding-inline: clamp(20px, 2vw, 32px); gap: clamp(10px, 1.2vw, 18px); }
+  .nav-menu { flex-shrink: 0; gap: clamp(10px, 1.35vw, 22px); }
+}
+@media (max-width: 1260px) {
+  .nav-inner { flex-wrap: wrap; }
+  .mock-menu-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid currentColor; border-radius: 6px; background: #fff; color: #374b5c; font: inherit; cursor: pointer; }
+  .nav-menu, html:not(.js) .nav-menu { display: flex; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; order: 4; max-height: 65vh; overflow-y: auto; background: #fff; border-radius: 6px; padding: 12px 18px; }
+  .js .nav-menu:not(.is-open) { display: none; }
+  .nav-menu .nav-item > a { color: #1e293b; }
+  .nav-menu .nav-dropdown-glass { position: static; display: flex; opacity: 1; visibility: visible; transform: none; background: transparent; border: 0; box-shadow: none; padding: 0 0 4px 12px; }
+  .nav-menu .dropdown-item { color: #4b6378; }
+  .nav-actions { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .nav-actions { flex-basis: 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
+  .hero-wrapper .hero-frame { min-height: 720px; }
+  .solutions-pinned { min-height: 0; }
+  .solutions-text-stack { min-height: 0; }
+  .metric-number-lg, .metric-number-md { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
