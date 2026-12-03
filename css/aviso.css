@@ -19,14 +19,15 @@ body[data-page] .site-header, body[data-page] .site-header.is-solid { top: 0; }
 html { scroll-padding-top: calc(96px + var(--draft-notice-height)); }
 .anchor-section { scroll-margin-top: calc(100px + var(--draft-notice-height)); }
 .site-footer {
-  background-image: linear-gradient(rgba(255,255,255,.82), rgba(255,255,255,.82)), url("../assets/footer-corporativo.png");
+  border-top: 0;
+  background-image: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.82) 80px), url("../assets/footer-corporativo.png");
   background-position: center, center;
   background-size: cover;
   background-repeat: no-repeat;
 }
 @media (max-width: 600px) {
   .site-footer {
-    background-image: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.55)), url("../assets/footer-corporativo.png");
+    background-image: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 80px), url("../assets/footer-corporativo.png");
     background-position: center, left center;
   }
 }

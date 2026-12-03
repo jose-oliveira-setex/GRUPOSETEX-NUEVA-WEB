@@ -271,7 +271,6 @@ body {
   position: relative;
   z-index: 30;
   padding: 24px 0;
-  border-bottom: 1px solid var(--border-light);
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -838,9 +837,7 @@ body {
    ========================================================= */
 .tech-ecosystem-section {
   padding: 100px 0;
-  background: linear-gradient(rgba(246,248,250,.94),rgba(246,248,250,.96)), url("../assets/sample-city-parking.jpg") center / cover;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
+  background: linear-gradient(180deg,#fff 0%,rgba(246,248,250,.94) 100px,rgba(246,248,250,.96) calc(100% - 100px),#fff 100%), url("../assets/sample-city-parking.jpg") center / cover;
 }
 
 .tech-bento-grid {

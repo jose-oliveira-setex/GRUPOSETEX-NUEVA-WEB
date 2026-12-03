@@ -64,14 +64,27 @@ h1, h2, h3, h4 {
 .page-hero, .page-hero.compact {
   min-height: 424px;
   padding: 190px 24px 84px;
-  background: linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.94)), url("../assets/hero-parking-3d.jpg") center 45% / cover;
+  background: linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.88) 65%,var(--hero-end, #fff) 100%), url("../assets/hero-parking-3d.jpg") center 45% / cover;
 }
+.page-hero:has(+ .section-pale), .page-hero:has(+ .section-lavender) { --hero-end: #f6f8fa; }
 .page-hero h1 { font-size: clamp(2.4rem, 4.6vw, 4.1rem); line-height: 1.1; }
 .page-hero h1::after { display: none; }
 .page-hero p { max-width: 700px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.1rem); }
 h2, .section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.14; }
 .section-heading p { font-size: .96rem; line-height: 1.6; }
-.section-pale, .section-lavender { background: #f6f8fa; }
+.section-pale, .section-lavender, .section-blue, .story-section {
+  --section-color: #f6f8fa;
+  --fade-start: #fff;
+  --fade-end: #fff;
+  background: linear-gradient(180deg,var(--fade-start) 0%,var(--section-color) clamp(36px,5vw,72px),var(--section-color) calc(100% - clamp(36px,5vw,72px)),var(--fade-end) 100%);
+}
+.section-blue { --section-color: var(--blue); }
+.story-section { --section-color: #edf3f6; }
+.page-hero + :is(.section-pale, .section-lavender) { --fade-start: #f6f8fa; }
+:is(.section-pale, .section-lavender, .section-blue, .story-section):has(+ :is(.section-pale, .section-lavender, .section-blue, .story-section)) { --fade-end: var(--section-color); }
+:is(.section-pale, .section-lavender) + :is(.section-pale, .section-lavender, .section-blue, .story-section) { --fade-start: #f6f8fa; }
+.section-blue + :is(.section-pale, .section-lavender, .section-blue, .story-section) { --fade-start: var(--blue); }
+.story-section + :is(.section-pale, .section-lavender, .section-blue, .story-section) { --fade-start: #edf3f6; }
 .button, .tab-button { border-radius: 6px; }
 .button {
   gap: 9px; padding: 10px 22px; border: 1px solid rgba(30,41,59,.18);
@@ -97,7 +110,7 @@ h2, .section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1
 .cta-section { padding: 110px 0 80px; }
 .cta-band { background: linear-gradient(rgba(18,42,55,.82),rgba(18,42,55,.82)), url("../assets/sample-city-night.jpg") center / cover; border-radius: 14px; padding: 64px 36px; box-shadow: 0 20px 50px rgba(75,99,120,.18); }
 .cta-band h2 { max-width: none; font-size: clamp(1.7rem, 2.8vw, 2.35rem); line-height: 1.22; margin-bottom: 28px; }
-.technology-section { background: linear-gradient(rgba(246,248,250,.94),rgba(246,248,250,.96)), url("../assets/sample-city-parking.jpg") center / cover; }
+.technology-section { background: linear-gradient(180deg,var(--fade-start) 0%,rgba(246,248,250,.94) 100px,rgba(246,248,250,.96) calc(100% - 100px),var(--fade-end) 100%), url("../assets/sample-city-parking.jpg") center / cover; }
 .technology-row, .experience-row { margin-bottom: 64px; }
 .technology-row:last-child, .experience-row:last-child { margin-bottom: 0; }
 .technology-image { min-height: 300px; border-radius: 12px; background-position: center; background-size: cover; }
