@@ -62,20 +62,15 @@ test("el inicio omite las secciones retiradas y muestra ocho distintivos de prue
 
 });
 
-test("las tecnologías tienen sus seis páginas de detalle y aparecen en los servicios", () => {
+test("las tecnologías aparecen en los servicios", () => {
   const names = ["CRD", "FOTOGRUA", "ARKI", "GESTORA", "CORESETEX PLUS", "GESTDEPOSITO"];
   for (const page of ["technology", "ora", "tow"]) {
     const html = renderPage(page);
     for (const name of names) assert.ok(html.includes(name), `${page}: ${name}`);
     if (page !== "technology") {
       assert.ok(html.includes('href="tecnologias.html"'), page);
-      for (const file of Object.values(detailFiles.tech)) assert.ok(!html.includes(`href="${file}"`), `${page}: ${file}`);
     }
   }
-  for (const id of Object.keys(detailFiles.tech)) {
-    assert.match(renderPage("tech", `id=${id}`), /pendiente de validación/);
-  }
-  assert.throws(() => renderPage("tech", "id=desconocido"), /Tecnología desconocida/);
 });
 
 test("las páginas de marcador no repiten el bloque de imagen", () => {

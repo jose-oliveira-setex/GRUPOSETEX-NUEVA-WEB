@@ -53,14 +53,6 @@ const pageFiles = {
   certificationsDocument: "certificaciones-iso.html"
 };
 const detailFiles = {
-  tech: {
-    crd: "tecnologia-crd.html",
-    fotogrua: "tecnologia-fotogrua.html",
-    arki: "tecnologia-arki.html",
-    gestora: "tecnologia-gestora.html",
-    coresetex: "tecnologia-coresetex-plus.html",
-    gestdeposito: "tecnologia-gestdeposito.html"
-  },
   case: {
     "madrid-ora": "caso-madrid-ora.html",
     "vigo-grua": "caso-vigo-grua.html",
@@ -80,7 +72,7 @@ function routeUrl(id) {
   const [path, query = ""] = id.split("?");
   const [page, section] = path.split("/");
   const params = new URLSearchParams(query);
-  if (page === "case" || page === "job" || page === "tech") {
+  if (page === "case" || page === "job") {
     const key = page === "job" ? "offer" : "id";
     const file = detailFiles[page][params.get(key)];
     if (!file) throw new Error(`Ruta desconocida: ${id}`);
@@ -1054,14 +1046,6 @@ function technologyPage() {
     <section class="section technology-section"><div class="container">${technologies.map((tech,i)=>`<article class="two-col technology-row ${i % 2 === 0 ? "image-first" : ""}"><div class="text-content"><h2>${tech.name}</h2><p>Información sobre esta tecnología pendiente de validación.</p></div><div class="technology-image" style="background-image:url('assets/sample-${tech.image}.jpg')" aria-hidden="true"></div></article>`).join("")}</div></section>`);
 }
 
-function technologyDetailPage(query) {
-  const id = new URLSearchParams(query).get("id");
-  const tech = technologies.find(item => item.id === id);
-  if (!tech) throw new Error(`Tecnología desconocida: ${id}`);
-  return shell("technology", `${hero(tech.name,"Información sobre esta tecnología pendiente de validación.")}
-    <section class="section"><div class="container two-col"><div class="text-content"><h2>Detalle de ${tech.name}</h2><p>Las características y aplicaciones de esta tecnología están pendientes de recibir y validar.</p>${link("technology","Volver a tecnologías →","button button-green")}</div><div class="technology-image" style="background-image:url('assets/sample-${tech.image}.jpg')" aria-hidden="true"></div></div></section>`);
-}
-
 function constructionPage(page) {
   return shell(page, `${hero(routes[page], "Página en construcción")}
     <section class="section"><div class="container center"><h2>Contenido pendiente</h2><p>Esta información se completará cuando esté disponible y validada.</p>${link("home","Volver al inicio →","button button-small")}</div></section>`);
@@ -1208,7 +1192,7 @@ function setupRevealAnimations() {
 }
 
 function renderPage(page, query = "") {
-  const renderers = { home, admin:adminPage, contact:()=>contactPage(query), where:wherePage, jobs:jobsPage, ora:()=>solutionPage("ora"), parkings:()=>solutionPage("parkings"), tow:()=>solutionPage("tow"), suppliers:supplierPage, user:()=>userPage("user",query), userTow:()=>userPage("userTow",query), userParking:()=>userPage("userParking",query), parking:parkingDetail, about:aboutPage, case:()=>caseStudyPage(query), job:()=>jobDetailPage(query), tech:()=>technologyDetailPage(query), infrastructure:()=>placeholderPage("infrastructure"), technology:()=>technologyPage(), sustainability:()=>placeholderPage("sustainability"), legal:()=>constructionPage("legal"), privacy:()=>constructionPage("privacy"), cookies:()=>constructionPage("cookies"), dossier:()=>constructionPage("dossier"), solvencyDocument:()=>constructionPage("solvencyDocument"), technologyCatalog:()=>constructionPage("technologyCatalog"), certificationsDocument:()=>constructionPage("certificationsDocument") };
+  const renderers = { home, admin:adminPage, contact:()=>contactPage(query), where:wherePage, jobs:jobsPage, ora:()=>solutionPage("ora"), parkings:()=>solutionPage("parkings"), tow:()=>solutionPage("tow"), suppliers:supplierPage, user:()=>userPage("user",query), userTow:()=>userPage("userTow",query), userParking:()=>userPage("userParking",query), parking:parkingDetail, about:aboutPage, case:()=>caseStudyPage(query), job:()=>jobDetailPage(query), infrastructure:()=>placeholderPage("infrastructure"), technology:()=>technologyPage(), sustainability:()=>placeholderPage("sustainability"), legal:()=>constructionPage("legal"), privacy:()=>constructionPage("privacy"), cookies:()=>constructionPage("cookies"), dossier:()=>constructionPage("dossier"), solvencyDocument:()=>constructionPage("solvencyDocument"), technologyCatalog:()=>constructionPage("technologyCatalog"), certificationsDocument:()=>constructionPage("certificationsDocument") };
   if (!Object.prototype.hasOwnProperty.call(renderers, page)) throw new Error(`Página desconocida: ${page}`);
   return renderers[page]();
 }
