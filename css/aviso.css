@@ -20,7 +20,7 @@ html { scroll-padding-top: calc(96px + var(--draft-notice-height)); }
   :root { --draft-notice-height: 0px; }
 }
 
-.cert-band { margin-top: -36px; padding: 0 24px 8px; }
+.cert-band { margin-top: -36px; padding: 0 24px 56px; }
 .cert-band-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
 .cert-band h4 { margin: 0 0 18px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #787879; }
 .cert-band-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; align-items: center; justify-items: center; }
