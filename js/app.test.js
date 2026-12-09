@@ -28,8 +28,8 @@ test("las variantes de usuarios y contacto respetan sus parámetros", () => {
 test("las páginas interiores comparten la navegación y el pie de las maquetas", () => {
   for (const page of ["about", "parkings", "user", "contact", "legal"]) {
     const html = renderPage(page);
-    assert.match(html, /href="index\.html#soluciones"/, page);
-    assert.match(html, /href="tecnologia\.html">Tecnologías<\/a>/, page);
+    assert.match(html, /href="estacionamiento-regulado\.html"/, page);
+    assert.match(html, /href="tecnologias\.html">Tecnologías<\/a>/, page);
     assert.match(html, /Usuario de los servicios/, page);
     assert.match(html, /Colaboraciones y alianzas/, page);
     assert.match(html, /class="footer-legal"/, page);
@@ -48,18 +48,25 @@ test("las páginas utilizan el logotipo completo adecuado a cada fondo", () => {
   for (const html of [home, admin, interior]) assert.doesNotMatch(html, /setex-logo-mark\.png/);
 });
 
-test("el inicio muestra las imágenes correspondientes a cada solución", () => {
+test("el inicio omite las secciones retiradas y muestra ocho distintivos de prueba", () => {
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const images = [
-    "parking-regulado-home.jpg",
-    "aparcamientos-home.jpg",
-    "gruas-home.jpg",
-    "grandes-infraestructuras-home.jpg",
-    "sample-city-night.jpg"
-  ];
-  for (const [index, image] of images.entries()) {
-    assert.match(home, new RegExp(`class="solution-media(?: is-active)?" data-index="${index}">\\s*<img src="assets/${image.replace(".", "\\.")}"`));
-    assert.ok(fs.existsSync(path.join(root, "assets", image)), image);
+  assert.doesNotMatch(home, /solutions-pinned|partners-banner-section|Confían\s*<\/span>/);
+  assert.equal((home.match(/class="footer-certification-image"/g) || []).length, 8);
+  assert.match(home, /cert-demo-iso-9001\.svg/);
+  assert.match(home, /cert-demo-ens-high\.svg/);
+  const interior = renderPage("parkings");
+  assert.equal((interior.match(/class="footer-certification-image"/g) || []).length, 8);
+  for (const asset of [
+    "cert-demo-iso-9001.svg",
+    "cert-demo-iso-14001.svg",
+    "cert-demo-iso-45001.svg",
+    "cert-demo-iso-27001.svg",
+    "cert-demo-iso-50001.svg",
+    "cert-demo-iso-39001.svg",
+    "cert-demo-ens-medium.svg",
+    "cert-demo-ens-high.svg"
+  ]) {
+    assert.ok(fs.existsSync(path.join(root, "assets", asset)), asset);
   }
 });
 
@@ -68,7 +75,11 @@ test("las tecnologías tienen sus seis páginas de detalle y aparecen en los ser
   for (const page of ["technology", "ora", "tow"]) {
     const html = renderPage(page);
     for (const name of names) assert.ok(html.includes(name), `${page}: ${name}`);
-    for (const file of Object.values(detailFiles.tech)) assert.ok(html.includes(`href="${file}"`), `${page}: ${file}`);
+    if (page === "technology") for (const file of Object.values(detailFiles.tech)) assert.ok(html.includes(`href="${file}"`), `${page}: ${file}`);
+    else {
+      assert.ok(html.includes('href="tecnologias.html"'), page);
+      for (const file of Object.values(detailFiles.tech)) assert.ok(!html.includes(`href="${file}"`), `${page}: ${file}`);
+    }
   }
   for (const id of Object.keys(detailFiles.tech)) {
     assert.match(renderPage("tech", `id=${id}`), /pendiente de validación/);
@@ -76,18 +87,10 @@ test("las tecnologías tienen sus seis páginas de detalle y aparecen en los ser
   assert.throws(() => renderPage("tech", "id=desconocido"), /Tecnología desconocida/);
 });
 
-test("movilidad y ZBE comparten contenido sin repetir el bloque de imagen", () => {
-  const mobility = renderPage("mobility");
-  const zbe = renderPage("zbe");
-  for (const html of [mobility, zbe, renderPage("infrastructure")]) {
-    assert.match(html, /Áreas de trabajo/);
-    assert.doesNotMatch(html, /sample-page-image/);
-  }
-  assert.match(mobility, /Movilidad inteligente y ZBE/);
-  assert.match(zbe, /Movilidad inteligente y ZBE/);
-  assert.match(mobility, /Gestión de residentes y autorizaciones/);
-  const legacy = fs.readFileSync(path.join(root, "zonas-bajas-emisiones.html"), "utf8");
-  assert.match(legacy, /http-equiv="refresh" content="0;url=movilidad-inteligente\.html"/);
+test("las páginas de marcador no repiten el bloque de imagen", () => {
+  const html = renderPage("infrastructure");
+  assert.match(html, /Áreas de trabajo/);
+  assert.doesNotMatch(html, /sample-page-image/);
 });
 
 test("usuarios solo muestra el portal y Costa Rica no aparece como municipio español", () => {
@@ -98,7 +101,7 @@ test("usuarios solo muestra el portal y Costa Rica no aparece como municipio esp
   }
   const wherePages = [renderPage("where"), fs.readFileSync(path.join(root, "donde-operamos.html"), "utf8")];
   for (const where of wherePages) {
-    assert.match(where, /España y Costa Rica/);
+    assert.doesNotMatch(where, /PRESENCIA SETEX|Servicios urbanos representados/);
     assert.doesNotMatch(where, /href="#internacional"|id="internacional"/);
   }
   assert.doesNotMatch(renderPage("user"), /Costa Rica/);
@@ -208,7 +211,7 @@ test("todas las páginas interiores generadas incluyen el estilo y la navegació
     const html = fs.readFileSync(path.join(root, file), "utf8");
     assert.match(html, /href="css\/interiores\.css"/, file);
     assert.match(html, /Usuario de los servicios/, file);
-    assert.match(html, /href="movilidad-inteligente\.html"/, file);
+    assert.doesNotMatch(html, /movilidad-inteligente\.html/, file);
     assert.match(html, /class="footer-legal"/, file);
   }
 });

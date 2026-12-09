@@ -320,9 +320,6 @@ p { line-height: 1.7; }
   min-width:0; padding:22px; background:#fff; border:1px solid #e3eaf0;
   border-radius:14px; box-shadow:0 12px 34px rgba(37,58,75,.08);
 }
-.globe-heading { display:flex; align-items:center; gap:10px; margin:0 4px 12px; }
-.globe-heading strong { color:var(--ink); font-size:20px; }
-.globe-heading > span:last-child { color:var(--muted); font-size:11px; margin-left:auto; }
 .globe-kicker { color:var(--blue); font-size:9px; font-weight:700; letter-spacing:.13em; }
 .globe-container {
   position:relative; height:470px; overflow:hidden; border-radius:12px;
@@ -668,8 +665,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .home-hero .hero-actions { flex-direction:column; align-items:center; }
   .globe-visual, .globe-results { padding:14px; }
   .globe-container { height:340px; min-height:300px; }
-  .globe-heading { flex-wrap:wrap; }
-  .globe-heading > span:last-child { width:100%; margin-left:0; }
   .globe-control-text { flex:1; }
 }
 @media (prefers-reduced-motion: reduce) {

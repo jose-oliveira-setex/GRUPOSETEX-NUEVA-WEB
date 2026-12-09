@@ -35,12 +35,12 @@ Publicar los HTML generados, las carpetas `css`, `js` (incluida `js/vendor`), `a
 
 Las URLs con fragmentos de la versión anterior se redirigen mediante JavaScript a las páginas correspondientes. Si esas URLs ya se publicaron, comprobar también la migración en el alojamiento definitivo.
 
-ZBE y movilidad inteligente comparten `movilidad-inteligente.html`; la dirección anterior `zonas-bajas-emisiones.html` redirige a esa página. Las seis tecnologías tienen páginas de detalle con contenido pendiente de validación. La presencia en Costa Rica no incluye ciudad ni servicios hasta que se confirmen. Los enlaces al dosier llevan a la página de contenido pendiente hasta disponer del documento.
+Las seis tecnologías tienen páginas de detalle con contenido pendiente de validación. La presencia en Costa Rica no incluye ciudad ni servicios hasta que se confirmen. Los enlaces al dosier llevan a la página de contenido pendiente hasta disponer del documento.
 
 ## Pendiente antes de publicar
 
 - Validar y sustituir todos los textos, cifras, ubicaciones, ofertas, imágenes y casos de ejemplo; también los datos de contacto.
-- Recibir de los departamentos el listado de servicios, ubicaciones y características de aparcamientos, cifras, casos, certificaciones, documentación, partners y contenidos definitivos. Confirmar si se presta el servicio ZBE. Las cifras mostradas son ejemplos inventados; las páginas de documentación y legales están en construcción.
+- Recibir de los departamentos el listado de servicios, ubicaciones y características de aparcamientos, cifras, casos, certificaciones, documentación, partners y contenidos definitivos. Las cifras mostradas son ejemplos inventados; las páginas de documentación y legales están en construcción.
 - Conectar y probar los formularios con un servicio adecuado, incluida la protección de datos. Actualmente no envían información.
 - Completar los documentos y enlaces pendientes. Toda la maqueta lleva `noindex` y no se incluye en el sitemap; revisar `js/build.js` únicamente después de validar el contenido y autorizar la publicación. Retirar también el aviso fijo de demostración.
 - Configurar el dominio, HTTPS, página 404 y redirecciones en el proveedor de alojamiento. Generar el sitemap con la URL definitiva y enviarlo a Search Console.

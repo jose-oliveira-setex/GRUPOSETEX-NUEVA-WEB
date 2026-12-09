@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, "..");
 
 const pages = {
   home: ["Movilidad urbana y estacionamiento", "Soluciones de movilidad, estacionamiento y gestión urbana para administraciones públicas y grandes infraestructuras."],
-  about: ["Quiénes somos", "Conoce la trayectoria, las personas y la experiencia de Grupo Setex en movilidad y servicios urbanos."],
+  about: ["Sobre nosotros", "Conoce la trayectoria, las personas y la experiencia de Grupo Setex en movilidad y servicios urbanos."],
   admin: ["Soluciones para administraciones públicas", "Servicios de movilidad, estacionamiento y gestión urbana para ayuntamientos y administraciones públicas."],
   contact: ["Contacto", "Contacta con Grupo Setex para consultas sobre servicios, colaboración y empleo."],
   parking: ["Parking Miguel Hernández", "Información de ubicación y características del Parking Miguel Hernández en Madrid.", true],
@@ -18,8 +18,6 @@ const pages = {
   user: ["Servicios para usuarios", "Consulta los servicios de estacionamiento, aparcamiento y grúa por municipio.", true],
   userTow: ["Usuarios de grúa municipal", "Consulta información sobre servicios de grúa municipal y depósitos.", true],
   userParking: ["Usuarios de aparcamientos", "Consulta ubicaciones e información básica de aparcamientos.", true],
-  mobility: ["Movilidad inteligente y ZBE", "Información sobre movilidad inteligente, zonas de bajas emisiones y control de accesos.", true],
-  zbe: ["Movilidad inteligente y ZBE", "Información sobre movilidad inteligente, zonas de bajas emisiones y control de accesos.", true],
   infrastructure: ["Grandes infraestructuras", "Información sobre servicios para grandes infraestructuras.", true],
   technology: ["Tecnologías", "Información sobre tecnología para la movilidad urbana.", true],
   sustainability: ["Sostenibilidad", "Información sobre sostenibilidad y certificaciones de Grupo Setex.", true],
@@ -49,7 +47,7 @@ function escapeHtml(value) {
 
 const indexable = [];
 function writePage(file, page, query, title, description) {
-  const canonical = baseUrl ? new URL(file === "index.html" ? "./" : page === "zbe" ? pageFiles.mobility : file, baseUrl).href : "";
+  const canonical = baseUrl ? new URL(file === "index.html" ? "./" : file, baseUrl).href : "";
   const noindex = true;
   if (page === "home" || page === "admin") {
     const template = page === "home" ? "plantillas/inicio.html" : "plantillas/administraciones-publicas.html";
@@ -72,7 +70,7 @@ function writePage(file, page, query, title, description) {
   <meta name="theme-color" content="#5b7389">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)} | Grupo Setex</title>
-${page === "zbe" ? '  <meta http-equiv="refresh" content="0;url=movilidad-inteligente.html">\n' : ""}${noindex ? '  <meta name="robots" content="noindex, follow">\n' : ""}${canonical ? `  <link rel="canonical" href="${escapeHtml(canonical)}">\n` : ""}  <link rel="preconnect" href="https://fonts.googleapis.com">
+${noindex ? '  <meta name="robots" content="noindex, follow">\n' : ""}${canonical ? `  <link rel="canonical" href="${escapeHtml(canonical)}">\n` : ""}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 ${globeStyles}  <link rel="stylesheet" href="css/styles.css">

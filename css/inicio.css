@@ -47,6 +47,7 @@ html.lenis, html.lenis body {
 
 body {
   background-color: var(--bg-white);
+  color: var(--text-dark);
   overflow-x: hidden;
   position: relative;
 }
@@ -143,6 +144,10 @@ body {
 
 .text-setex-green {
   color: var(--setex-green);
+}
+
+.hero-title .text-setex-green {
+  color: #ffffff;
 }
 
 .section-desc {
@@ -307,6 +312,7 @@ body {
 }
 
 .nav-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -488,7 +494,7 @@ body {
 .manifesto-section {
   position: relative;
   z-index: 1;
-  padding: 130px 0 120px;
+  padding: 96px 0 80px;
 }
 
 .manifesto-container {
@@ -534,7 +540,7 @@ body {
 
 .solutions-top-bar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-end;
   gap: 24px;
   flex-wrap: wrap;
@@ -542,9 +548,9 @@ body {
 
 .solutions-progress-box {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
 }
 
 .solutions-counter {
@@ -576,11 +582,19 @@ body {
 }
 
 .solutions-stage {
+  position: relative;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 48px;
   align-items: center;
   width: 100%;
+}
+
+.solutions-stage > .solutions-progress-box {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  z-index: 3;
 }
 
 .solutions-media-stack {
@@ -694,12 +708,22 @@ body {
    4. CIFRAS QUE AVALAN NUESTRA CAPACIDAD
    ========================================================= */
 .metrics-section {
-  padding-top: 130px;
-  padding-bottom: 190px;
+  padding-top: 88px;
+  padding-bottom: 110px;
 }
 
 .metrics-header {
-  margin-bottom: 60px;
+  margin-bottom: 36px;
+}
+
+.metrics-header .eyebrow-dash,
+.metrics-header .section-title,
+.metrics-header .section-desc {
+  color: #787879;
+}
+
+.metrics-header .section-title .text-muted-title {
+  color: #5b7389;
 }
 
 .bento-metrics-grid {
@@ -728,6 +752,10 @@ body {
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: 10px;
+}
+
+.metric-symbol {
+  color: inherit;
 }
 
 .metric-sub-light {
@@ -777,7 +805,7 @@ body {
    ========================================================= */
 .partners-banner-section {
   position: relative;
-  padding: 110px 0;
+  padding: 96px 0;
   overflow: hidden;
   color: #ffffff;
 }
@@ -874,7 +902,7 @@ body {
    6. BANNER CTA + FOOTER CORPORATIVO
    ========================================================= */
 .cta-banner-wrapper {
-  padding: 110px 0 80px;
+  padding: 88px 0 72px;
 }
 
 .cta-slate-box {
@@ -959,6 +987,39 @@ body {
   color: var(--text-body);
 }
 
+.footer-certifications {
+  margin: 28px auto;
+}
+
+.footer-certifications h4 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--text-dark);
+}
+
+.footer-certification-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.footer-certification-badge {
+  min-width: 0;
+}
+
+.footer-certification-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.footer-certifications-note {
+  margin: 10px 0 0;
+  color: var(--text-muted-heading);
+  font-size: 0.7rem;
+}
+
 .footer-bottom {
   padding-top: 28px;
   display: flex;
@@ -993,7 +1054,19 @@ body {
   }
 }
 
+@media (min-width: 1481px) {
+  .nav-menu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 960px) {
+  .solutions-stage > .solutions-progress-box {
+    top: 365px;
+  }
+
   .solutions-stage {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1007,6 +1080,9 @@ body {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .footer-certification-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
@@ -1015,5 +1091,8 @@ body {
   }
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+  .footer-certification-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

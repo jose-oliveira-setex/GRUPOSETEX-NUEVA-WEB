@@ -283,6 +283,7 @@ gsap.utils.toArray('[data-target]').forEach((counter) => {
   const target = parseFloat(counter.dataset.target);
   const prefix = counter.dataset.prefix || '';
   const suffix = counter.dataset.suffix || '';
+  const valueElement = counter.querySelector('.metric-value') || counter;
   const obj = { val: 0 };
 
   gsap.to(obj, {
@@ -296,7 +297,7 @@ gsap.utils.toArray('[data-target]').forEach((counter) => {
     },
     onUpdate: () => {
       const formatted = Math.round(obj.val).toLocaleString('es-ES');
-      counter.textContent = `${prefix}${formatted}${suffix}`;
+      valueElement.textContent = valueElement === counter ? `${prefix}${formatted}${suffix}` : formatted;
     }
   });
 });

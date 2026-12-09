@@ -5,7 +5,7 @@
 .btn-outline-subtle { padding: 10px 22px; font-size: .85rem; }
 .section-title { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.14; }
 .hero-title-clean { font-size: clamp(2.4rem, 4.6vw, 4.1rem); line-height: 1.1; }
-.cta-banner-wrapper { padding: 110px 0 80px; }
+.cta-banner-wrapper { padding: 88px 0 72px; }
 .cta-box-title { font-size: clamp(1.7rem, 2.8vw, 2.35rem); line-height: 1.22; }
 .cta-slate-box { background: linear-gradient(rgba(18,42,55,.82),rgba(18,42,55,.82)), url("../assets/sample-city-night.jpg") center / cover; }
 .navbar-light-page { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -17,6 +17,7 @@
 .partners-marquee-wrapper::-webkit-scrollbar { display: none; }
 .partners-marquee-wrapper.is-dragging { cursor: grabbing; user-select: none; }
 .partners-marquee-wrapper .partner-glass-card { user-select: none; }
+.footer-brand .btn-pill { padding: 10px 18px; font-size: .8rem; }
 .pending-partners { color: white; margin-top: 28px; }
 .footer-legal a, .footer-bottom p { color: #374b5c; }
 .solution-item:not(.is-active) { visibility: hidden; }
@@ -24,11 +25,15 @@ html:not(.js) .solution-item { position: relative; opacity: 1; visibility: visib
 html:not(.js) .solutions-progress-box { display: none; }
 html:not(.js) .solution-media:not(.is-active) { display: none; }
 :focus-visible { outline: 3px solid #76b729; outline-offset: 3px; }
-@media (min-width: 1261px) {
+@media (min-width: 1481px) {
   .nav-inner { max-width: none; padding-inline: clamp(20px, 2vw, 32px); gap: clamp(10px, 1.2vw, 18px); }
-  .nav-menu { flex-shrink: 0; gap: clamp(10px, 1.35vw, 22px); }
+  .nav-menu { flex-shrink: 0; gap: clamp(6px, .5vw, 8px); }
+  .navbar-light-page .nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .navbar-light-page .nav-inner .brand-logo { grid-column: 1; justify-self: start; }
+  .navbar-light-page .nav-inner .nav-menu { grid-column: 2; }
+  .navbar-light-page .nav-inner .nav-actions { grid-column: 3; justify-self: end; }
 }
-@media (max-width: 1260px) {
+@media (max-width: 1480px) {
   .nav-inner { flex-wrap: wrap; }
   .mock-menu-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid currentColor; border-radius: 6px; background: #fff; color: #374b5c; font: inherit; cursor: pointer; }
   .nav-menu, html:not(.js) .nav-menu { display: flex; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; order: 4; max-height: 65vh; overflow-y: auto; background: #fff; border-radius: 6px; padding: 12px 18px; }
@@ -43,6 +48,7 @@ html:not(.js) .solution-media:not(.is-active) { display: none; }
   .hero-wrapper .hero-frame { min-height: 720px; }
   .solutions-pinned { min-height: 0; }
   .solutions-text-stack { min-height: 0; }
+  .solutions-stage > .solutions-progress-box { top: 365px; }
   .metric-number-lg, .metric-number-md { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {

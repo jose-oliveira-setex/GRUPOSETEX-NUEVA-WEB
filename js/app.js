@@ -1,6 +1,6 @@
 const routes = {
   home: "Inicio",
-  about: "Quiénes somos",
+  about: "Sobre nosotros",
   admin: "Soy una administración pública",
   contact: "Contacto",
   parking: "Descripción de aparcamiento",
@@ -13,8 +13,6 @@ const routes = {
   user: "Soy un usuario del servicio",
   userTow: "Servicio grúa municipal",
   userParking: "Usuarios del servicio aparcamiento",
-  mobility: "Movilidad inteligente y ZBE",
-  zbe: "Movilidad inteligente y ZBE",
   infrastructure: "Grandes infraestructuras",
   technology: "Tecnologías",
   sustainability: "Sostenibilidad y certificaciones",
@@ -30,7 +28,7 @@ const routes = {
 };
 const pageFiles = {
   home: "index.html",
-  about: "quienes-somos.html",
+  about: "sobre-nosotros.html",
   admin: "administraciones-publicas.html",
   contact: "contacto.html",
   parking: "parking-miguel-hernandez.html",
@@ -43,10 +41,8 @@ const pageFiles = {
   user: "usuarios.html",
   userTow: "usuarios-grua.html",
   userParking: "usuarios-aparcamientos.html",
-  mobility: "movilidad-inteligente.html",
-  zbe: "zonas-bajas-emisiones.html",
   infrastructure: "grandes-infraestructuras.html",
-  technology: "tecnologia.html",
+  technology: "tecnologias.html",
   sustainability: "sostenibilidad.html",
   legal: "aviso-legal.html",
   privacy: "politica-privacidad.html",
@@ -99,7 +95,6 @@ const solutionLinks = [
   ["Aparcamientos", "parkings"],
   ["Grúa municipal y custodia", "tow"],
   ["Grandes infraestructuras", "infrastructure"],
-  ["Movilidad inteligente y ZBE", "mobility"],
   ["Tecnologías", "technology"]
 ];
 const corporateLinks = [["Sobre nosotros","about"],["Dónde operamos","where"],["Sostenibilidad y compromiso","sustainability"]];
@@ -114,7 +109,6 @@ const homeSolutions = [
   ["Estacionamiento regulado ON-STREET","Rotación, control inteligente e integración con plataformas digitales.","ora","city-parking"],
   ["Aparcamientos OFF-STREET","Gestión integral de aparcamientos públicos y privados.","parkings","garage"],
   ["Grúa municipal y depósito","Retirada, custodia y trazabilidad completa con coordinación policial.","tow","tow-truck"],
-  ["Movilidad inteligente y ZBE","Control de accesos, gestión de autorizaciones y tecnología para la movilidad urbana.","mobility","city-night"],
   ["Grandes infraestructuras","Operación 24/7 en aeropuertos, hospitales y grandes complejos.","infrastructure","airport"],
 ];
 const locations = {
@@ -155,7 +149,7 @@ function header(page) {
     <button class="menu-toggle" type="button" aria-label="Menú" aria-controls="main-nav" aria-expanded="false">Menú</button>
     <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
       ${profileDropdown("Grupo Setex", "about", corporateLinks)}
-      ${profileDropdown("Soluciones", "home/soluciones", solutionLinks)}
+      ${profileDropdown("Soluciones", "ora", solutionLinks)}
       ${link("admin","Administraciones públicas","nav-link")}
       ${link("suppliers","Colaboraciones y alianzas","nav-link")}
       ${link("jobs","Empleo","nav-link")}
@@ -167,18 +161,30 @@ function header(page) {
   </header>`;
 }
 function hero(title, subtitle, actions = "", extra = "") {
-  return `<section class="page-hero ${extra}"><div class="page-hero-content"><h1>${title}</h1><p>${subtitle}</p>${actions ? `<div class="hero-actions">${actions}</div>` : ""}</div></section>`;
+  return `<section class="page-hero ${extra}"><div class="page-hero-content"><h1>${title}</h1>${/construcción|pendiente/i.test(subtitle) ? `<p>${subtitle}</p>` : ""}${actions ? `<div class="hero-actions">${actions}</div>` : ""}</div></section>`;
 }
 function cta() {
   return `<section class="cta-section"><div class="container"><div class="cta-band"><h2>Soluciones inteligentes para la<br class="cta-break"> movilidad urbana</h2>${link("contact",'<span>Contáctanos</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>',"button button-green")}</div></div></section>`;
 }
 function footer() {
+  const certificates = [
+    ["cert-demo-iso-9001.svg", "Distintivo de muestra ISO 9001:2015"],
+    ["cert-demo-iso-14001.svg", "Distintivo de muestra ISO 14001:2015"],
+    ["cert-demo-iso-45001.svg", "Distintivo de muestra ISO 45001:2018"],
+    ["cert-demo-iso-27001.svg", "Distintivo de muestra ISO 27001:2022"],
+    ["cert-demo-iso-50001.svg", "Distintivo de muestra ISO 50001:2018"],
+    ["cert-demo-iso-39001.svg", "Distintivo de muestra ISO 39001:2012"],
+    ["cert-demo-ens-medium.svg", "Distintivo de muestra ENS, categoría media"],
+    ["cert-demo-ens-high.svg", "Distintivo de muestra ENS, categoría alta"]
+  ];
   return `<footer class="site-footer"><div class="container"><div class="footer-grid">
-    <div class="footer-brand">${logo()}<p>Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.</p>${link("dossier","Descargar dosier (pendiente) →","button button-outline button-small")}</div>
+    <div class="footer-brand">${logo()}<p>Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.</p>${link("dossier","Descargar dosier (pendiente) →","button button-green button-small")}</div>
     <div class="footer-col"><h4>Soluciones</h4>${solutionLinks.map(([n,id])=>link(id,n)).join("")}</div>
     <div class="footer-col"><h4>Empresa</h4>${[["Grupo Setex","about"],["Administraciones públicas","admin"],["Colaboraciones y alianzas","suppliers"],["Trabaja con nosotros","jobs"],["Contacto","contact"]].map(([n,id])=>link(id,n)).join("")}</div>
     <div class="footer-col"><h4>Atención y Calidad</h4><p>Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.</p></div>
-  </div><div class="footer-bottom"><p>© 2026 Grupo Setex. Todos los derechos reservados.</p><div class="footer-legal">${link("legal","Aviso Legal")}${link("privacy","Política de Privacidad")}${link("cookies","Política de Cookies")}</div></div></div></footer>`;
+  </div><section class="footer-certifications" aria-label="Certificaciones de ejemplo"><h4>Certificaciones</h4><div class="footer-certification-grid">
+    ${certificates.map(([image, alt]) => `<div class="footer-certification-badge"><img class="footer-certification-image" src="assets/${image}" alt="${alt}" width="160" height="120" loading="lazy"></div>`).join("")}
+  </div><p class="footer-certifications-note">Distintivos de muestra, pendientes de validación.</p></section><div class="footer-bottom"><p>© 2026 Grupo Setex. Todos los derechos reservados.</p><div class="footer-legal">${link("legal","Aviso Legal")}${link("privacy","Política de Privacidad")}${link("cookies","Política de Cookies")}</div></div></div></footer>`;
 }
 function shell(page, body) {
   const showCta = !["contact", "legal", "privacy", "cookies", "dossier", "solvencyDocument", "technologyCatalog", "certificationsDocument"].includes(page);
@@ -202,7 +208,7 @@ function solutionsShowcase() {
   </div></section>`;
 }
 function techGrid() {
-  return `<div class="tech-grid">${technologies.map(tech=>`<article class="tech-card"><span class="tech-icon" aria-hidden="true">⊕</span><h3>${tech.name}</h3><p>Información pendiente de validación.</p>${link(`tech?id=${tech.id}`,"Ver tecnología →","button button-green button-small")}</article>`).join("")}</div>`;
+  return `<div class="tech-grid">${technologies.map(tech=>`<article class="tech-card"><span class="tech-icon" aria-hidden="true">⊕</span><h3>${tech.name}</h3><p>Información pendiente de validación.</p></article>`).join("")}</div>`;
 }
 // Video: Max Avans via Pexels, licensed under the Pexels License.
 function home() {
@@ -211,19 +217,19 @@ function home() {
   ${solutionsShowcase()}
   <section id="cifras" class="section anchor-section"><div class="container">${sectionHeading("Cifras que avalan nuestra experiencia","Experiencia, tecnología y presencia al servicio de la movilidad urbana.")}<div class="kpi-layout"><div class="kpi-card"><strong>+40 años</strong><span>de experiencia</span></div><div class="kpi-card"><strong>+200</strong><span>Municipios gestionados</span></div><div class="kpi-card"><strong>+142.000</strong><span>Plazas ORA operadas</span></div><div class="kpi-card"><strong>ISO Certificada</strong><span>Principales certificaciones de calidad y seguridad</span></div><div class="kpi-card"><strong>70%</strong><span>Reducción de emisiones CO₂</span></div></div></div></section>
   <section class="section section-blue"><div class="container">${sectionHeading("Solvencia y confianza institucional")}<ul class="trust-list"><li>Años de experiencia: Más de 40 años de trayectoria en movilidad y gestión urbana.</li><li>Cobertura geográfica: Más de 100 municipios gestionados y proyección internacional.</li><li>Certificaciones: Estándares internacionales de calidad, seguridad y medio ambiente.</li><li>Grandes contratos: +145.000 plazas gestionadas y 77 grúas operativas.</li><li>Casos destacados: Concesiones municipales de referencia y tecnología propia.</li><li>Presencia en grandes infraestructuras: Red aeroportuaria nacional, hospitales y grandes complejos urbanos.</li></ul></div></section>
-  <section class="section section-lavender technology-section"><div class="container">${sectionHeading("La tecnología es el eje de todos nuestros servicios.","Impulsamos la movilidad urbana mediante plataformas propias e integraciones abiertas con ecosistemas municipales y digitales.")}${techGrid()}<div class="center" style="margin-top:22px">${link("technology","Explorar Tecnologías →","button button-small")}</div></div></section>`);
+  <section class="section section-lavender technology-section"><div class="container">${sectionHeading("La tecnología es el eje de todos nuestros servicios.","Impulsamos la movilidad urbana mediante plataformas propias e integraciones abiertas con ecosistemas municipales y digitales.")}${techGrid()}<div class="center" style="margin-top:22px">${link("technology","Ver tecnologías →","button button-green")}</div></div></section>`);
 }
 
 function adminPage() {
   const certs = [["Certificado ISO 9001:2015","Gestión de Calidad"],["Certificado ISO 14001","Gestión Ambiental"],["Certificado ISO 45001","Seguridad y Salud"],["Certificado ISO 27001","Seguridad de la Información"]];
-  return shell("admin", `${hero("Solvencia técnica, jurídica y operativa para administraciones públicas","Más de 40 años colaborando con ayuntamientos y organismos públicos en la gestión eficiente de la movilidad.",`${link("contact?profile=admin","Consultar licitaciones y contratos →","button button-green button-small")}${link("dossier","Descargar dosier (pendiente) →","button button-outline button-small")}`)}
+  return shell("admin", `${hero("Solvencia técnica, jurídica y operativa para administraciones públicas","Más de 40 años colaborando con ayuntamientos y organismos públicos en la gestión eficiente de la movilidad.",`${link("contact?profile=admin","Consultar licitaciones y contratos →","button button-green button-small")}${link("dossier","Descargar dosier (pendiente) →","button button-green button-small")}`)}
   <section id="solvencia" class="section-sm anchor-section"><div class="container">${sectionHeading("Solvencia acreditada")}<div class="badge-row"><span class="badge">• Experiencia acumulada: +40 años en servicio público</span><span class="badge">• Cifras clave: +245.000 plazas y 77 grúas</span><span class="badge">• Cobertura territorial: +100 municipios</span></div></div></section>
   <section id="experiencia" class="section anchor-section"><div class="container two-col"><div class="text-content"><h2 class="admin-subheading">Experiencia acumulada</h2><p>Con más de 40 años de trayectoria en el sector servicios urbanos, Grupo Setex cuenta con una sólida experiencia en servicios urbanos de movilidad, estacionamiento y gestión de vehículos retirados. Operamos servicios con conocimiento local y experiencia en contratos de gestión municipal, proporcionando soluciones integrales para mejorar la movilidad y la calidad de vida.</p></div><div class="placeholder"></div></div></section>
   <section id="cifras-clave" class="section-sm anchor-section"><div class="container content-split"><div class="stat-grid">${["+142.000"," +142.000","+142.000","+142.000"].map((n)=>`<div class="stat-small"><strong>${n}</strong><span>Plazas ORA operadas</span></div>`).join("")}</div><div class="text-content"><h2 class="admin-subheading">Cifras clave</h2><p>Con más de 40 años de trayectoria en la gestión de servicios urbanos, Grupo Setex ofrece una sólida capacidad operativa y experiencia en contratos municipales.</p></div></div></section>
   <section id="cobertura-territorial" class="section anchor-section"><div class="container two-col"><div class="text-content"><h2 class="admin-subheading">Cobertura territorial</h2><p>Con amplia experiencia en la gestión de servicios urbanos, Grupo Setex cuenta con una sólida presencia territorial y conocimiento de las necesidades locales.</p></div><div class="placeholder"></div></div></section>
   <section id="certificaciones" class="section section-lavender anchor-section"><div class="container">${sectionHeading("Certificaciones","Nuestro objetivo es garantizar la excelencia en la gestión, la seguridad y la sostenibilidad.")}<div class="card-grid">${certs.map(([n,t])=>`<article class="card"><span class="tech-icon">⊕</span><h3>${n}</h3><p>${t}. En Grupo Setex aplicamos un sistema integrado de gestión.</p><button class="button button-small">Ver certificación →</button></article>`).join("")}</div><div class="badge-row" style="margin-top:14px"><span class="badge">Política de seguridad de la información de Grupo Setex　 Ver documento →</span><span class="badge">Política de calidad, prevención y medio ambiente　 Ver documento →</span></div></div></section>
   <section id="casos-de-exito" class="section anchor-section"><div class="container">${sectionHeading("Casos de éxito")}<div class="two-col" style="margin-bottom:20px"><div class="placeholder image-city"></div><div class="text-content"><strong>Estacionamiento regulado</strong><h3>Madrid</h3><p>Gestión integral con tecnología avanzada y atención al usuario.</p>${link("case?id=madrid-ora","Más información →","button button-small")}</div></div><div class="two-col" style="margin-bottom:20px"><div class="placeholder image-tow"></div><div class="text-content"><strong>Grúa municipal</strong><h3>Vigo</h3><p>Retirada y custodia de vehículos para una movilidad más ordenada.</p>${link("case?id=vigo-grua","Más información →","button button-small")}</div></div><div class="two-col"><div class="placeholder image-airport"></div><div class="text-content"><strong>Grandes superficies</strong><h3>AENA y hospitales</h3><p>Gestión de aparcamientos y grandes infraestructuras.</p>${link("case?id=infraestructuras","Más información →","button button-small")}</div></div></div></section>
-  <section id="tecnologia" class="section section-lavender technology-section anchor-section"><div class="container">${sectionHeading("La tecnología es el eje de todos nuestros servicios.")}${techGrid()}<div class="center" style="margin-top:18px">${link("technology","Explorar Tecnologías →","button button-small")}</div></div></section>
+  <section id="tecnologia" class="section section-lavender technology-section anchor-section"><div class="container">${sectionHeading("La tecnología es el eje de todos nuestros servicios.")}${techGrid()}<div class="center" style="margin-top:18px">${link("technology","Ver tecnologías →","button button-green")}</div></div></section>
   <section id="licitaciones" class="section-sm anchor-section"><div class="container"><div class="tenders-callout"><span class="tenders-kicker">ADMINISTRACIONES PÚBLICAS</span><h2>¿Te interesan nuestras licitaciones?</h2><p>Contacta con nuestro equipo para consultar licitaciones y contratos.</p>${link("contact?profile=admin","Consultar licitaciones →","button button-green tenders-button")}</div></div></section><section id="documentacion" class="section-sm anchor-section"><div class="container"><h2>Documentación descargable</h2><div class="mini-list"><a href="#">⬇ Dossier Corporativo (ES/EN)</a><a href="#">⬇ Certificados</a><a href="#">⬇ Fichas de servicios</a><a href="#">⬇ Políticas corporativas</a></div></div></section>`);
 }
 
@@ -237,7 +243,7 @@ function contactPage(query = "") {
 }
 
 function wherePage() {
-  const filters = [["Todos","all"],["Estacionamiento regulado","ora"],["Aparcamientos","parking"],["Grúa municipal","tow"],["ZBE","zbe"],["Otros servicios","other"]];
+  const filters = [["Todos","all"],["Estacionamiento regulado","ora"],["Aparcamientos","parking"],["Grúa municipal","tow"],["Otros servicios","other"]];
   return shell("where", `${hero("Dónde Operamos","Nuestra presencia transforma la movilidad urbana día a día.")}
   <section class="section section-pale"><div class="container">
     ${sectionHeading("Nuestra cobertura geográfica","Explora el globo, acércate al mapa y consulta los servicios representados en cada zona.")}
@@ -247,7 +253,6 @@ function wherePage() {
     </div>
     <div class="globe-layout">
       <div class="globe-visual">
-        <div class="globe-heading"><span class="globe-kicker">PRESENCIA SETEX</span><strong>España y Costa Rica</strong><span>Servicios urbanos representados</span></div>
         <div class="globe-container">
           <div id="detailed-globe" hidden></div>
           <canvas id="operations-globe" tabindex="0" role="application" aria-label="Globo interactivo. Arrastra para girar, usa las flechas del teclado para rotar y selecciona un punto para ver el servicio."></canvas>
@@ -296,7 +301,7 @@ function renderGlobeLocations(container, sites, selectedId, onSelect) {
     <button type="button" class="globe-location-select" data-site-select="${site.id}" aria-label="Enfocar ${site.city} en el globo" ${onSelect ? "" : "disabled"}>
       <span class="globe-location-dot"></span><span><strong>${site.city}</strong><small>${site.region}</small></span><span class="globe-card-arrow">↗</span>
     </button>
-    <p>${site.serviceName} · ${site.detail}</p>${link(site.route,"Ver servicio →","button button-green globe-service-link")}
+    <p>${site.serviceName} · ${site.detail}</p>${link(site.route,"Ir al portal","globe-service-link")}
   </article>`).join("");
   container.querySelectorAll("[data-site-select]").forEach(button => button.addEventListener("click", () => {
     const site = sites.find(item => item.id === button.dataset.siteSelect);
@@ -919,7 +924,6 @@ function setupOperationsGlobe(skipDetailed = false) {
 function jobsPage() {
   const jobs = [["controlador-madrid","Controlador","Madrid · Operaciones"],["controlador-madrid-2","Controlador","Madrid · Operaciones"],["controlador-palencia","Controlador","Palencia · Operaciones"],["controlador-palencia-2","Controlador","Palencia · Operaciones"],["tecnico-calidad","Técnico de calidad","Madrid · Calidad"],["tecnico-calidad-2","Técnico de calidad","Madrid · Calidad"]];
   return shell("jobs", `${hero("Trabaja con nosotros","Únete a un grupo sólido en plena transformación tecnológica y con presencia en todo el país.")}
-  <section id="que-ofrecemos" class="section anchor-section"><div class="container"><div class="card-grid" style="margin-bottom:36px"><div class="placeholder image-person"></div><div class="placeholder image-technology"></div><div class="placeholder image-city"></div></div>${sectionHeading("Qué ofrecemos")}<div class="feature-line"><span>Estabilidad</span><span>Desarrollo profesional</span><span>Presencia nacional</span><span>Proyectos tecnológicos</span></div><div id="cultura" class="section-sm center anchor-section"><h2>Cultura corporativa</h2><p class="service-description">En Grupo Setex fomentamos entornos de trabajo seguros, colaborativos y orientados al crecimiento profesional continuo. Creemos en el talento de las personas como motor de nuestra evolución, impulsando la formación constante, el trabajo en equipo entre áreas operativas y tecnológicas y el desarrollo de carreras sólidas dentro de una organización con presencia en todo el territorio nacional.</p></div></div></section>
   <section id="vacantes" class="section section-pale anchor-section"><div class="container">${sectionHeading("Vacantes")}<div class="job-grid">${jobs.map(([id,n,l])=>`<article class="job-card"><div><strong>${n}</strong><span>${l}</span></div>${link(`job?offer=${id}`,"Ver oferta →","button button-small")}</article>`).join("")}</div></div></section>
   <section id="candidatura" class="section section-pale anchor-section" style="padding-top:0"><div class="container"><div class="job-cta"><h2>¿No ves una vacante que encaje contigo ahora mismo?</h2><p>En Grupo Setex siempre buscamos talento para impulsar la movilidad del futuro. Envíanos tu candidatura espontánea y te tendremos en cuenta para próximas oportunidades.</p><button class="button button-light" data-spontaneous>Enviar mi CV ahora →</button></div><form class="form" id="job-form" data-form style="display:none;max-width:600px;margin:24px auto"><h3>Formulario de candidatura</h3><label>Nombre y apellidos *<input required></label><label>Email *<input type="email" required></label><label>Teléfono<input type="tel"></label><label>Mensaje<textarea></textarea></label><button class="button" type="submit">Enviar candidatura</button><p class="success-message">Validación completada. El envío aún no está conectado.</p></form></div></section>`);
 }
@@ -937,7 +941,7 @@ function experienceSection(firstId) {
 function solutionPage(page) {
   const serviceFilter = page === "parkings" ? "parking" : page;
   const userCta = `<section class="section-sm"><div class="container"><div class="service-user-cta"><div><h2>¿Eres usuario del servicio?</h2><p>Encuentra el servicio de tu ciudad y accede a su información.</p></div>${link(`user?service=${serviceFilter}`,"Soy usuario del servicio →","button button-green")}</div></div></section>`;
-  if (page === "parkings") return shell(page, `${hero("Aparcamientos","Operación y explotación integral de aparcamientos públicos y privados con tecnología digital avanzada.",link("dossier","Descargar dosier (pendiente) →","button button-outline button-small"))}
+  if (page === "parkings") return shell(page, `${hero("Aparcamientos","Operación y explotación integral de aparcamientos públicos y privados con tecnología digital avanzada.",link("dossier","Descargar dosier (pendiente) →","button button-green button-small"))}
     <section class="section"><div class="container">
       <div class="two-col parking-solution-row"><div><h2>Aparcamientos públicos</h2><p class="text-content">Gestionamos aparcamientos públicos con una operación pensada para facilitar el día a día de la ciudad y de sus usuarios. Integramos la explotación, el control de accesos y la atención al público con herramientas digitales que permiten supervisar la actividad, mantener las instalaciones y ofrecer información clara. Adaptamos cada servicio a las necesidades de la administración y a las características de su entorno.</p></div><div class="placeholder image-parking"></div></div>
       <div class="two-col parking-solution-row image-first" style="margin-top:70px"><div><h2>Aparcamientos privados</h2><p class="text-content">Acompañamos a propietarios y operadores en la gestión integral de sus instalaciones:</p><ul class="text-content parking-services"><li><strong>Operación:</strong> coordinación diaria y mantenimiento del servicio.</li><li><strong>Explotación:</strong> seguimiento de actividad y rendimiento.</li><li><strong>Control de accesos:</strong> gestión de entradas, salidas y sistemas de acceso.</li><li><strong>Digitalización:</strong> herramientas conectadas para una gestión ágil.</li><li><strong>Gestión comercial:</strong> atención a clientes, tarifas y modalidades de uso.</li></ul></div><div class="placeholder image-parking"></div></div>
@@ -948,11 +952,11 @@ function solutionPage(page) {
   const name = crane ? "Grúa municipal y depósito" : "Estacionamiento regulado";
   const intro = crane ? "Retirada y custodia de vehículos para una movilidad más ordenada y segura." : "Soluciones integrales para la gestión eficiente del estacionamiento en vía pública.";
   const serviceItems = crane ? ["Retirada de vehículos","Gestión de depósitos","Custodia"] : ["Gestión operativa integral","Gestión administrativa","Atención al usuario"];
-  return shell(page, `${hero(name,intro,link("dossier","Descargar dosier (pendiente) →","button button-outline button-small"))}
+  return shell(page, `${hero(name,intro,link("dossier","Descargar dosier (pendiente) →","button button-green button-small"))}
     <section class="section"><div class="container">${sectionHeading(crane?"Servicios":"Qué hacemos")}<div class="feature-line">${serviceItems.map(x=>`<span>${x}</span>`).join("")}</div>
     ${crane?`<section class="differential-block"><h2>Valor diferencial</h2><div class="differential-grid">${[["◉","Trazabilidad"],["▣","Fotogrúa"],["◌","Videovigilancia"],["⇄","Coordinación con Policía"]].map(([icon,label])=>`<article><span aria-hidden="true">${icon}</span><h3>${label}</h3></article>`).join("")}</div></section>`:""}
     <div class="two-col" style="margin-top:55px"><div class="text-content"><p>${crane?"Garantizamos una gestión integral de la retirada, traslado y custodia de vehículos, ofreciendo un servicio ágil, seguro y eficiente que contribuye al correcto funcionamiento de la movilidad urbana.":"La solución en vía pública, el estacionamiento inteligente y la gestión administrativa facilitan una operación eficiente y transparente para las ciudades."}</p><p>${crane?"Nuestro equipo actúa con rapidez ante situaciones que afectan a la circulación, la seguridad vial o el cumplimiento de la normativa de estacionamiento.":"La tecnología conecta los servicios, las operaciones y la información para facilitar la toma de decisiones."}</p></div><div class="placeholder ${crane?"image-tow":"image-city"}"></div></div></div></section>
-    <section class="section section-lavender technology-section"><div class="container">${sectionHeading("La tecnología es el eje de todos nuestros servicios.")}${techGrid()}</div></section>
+    <section class="section section-lavender technology-section"><div class="container">${sectionHeading("La tecnología es el eje de todos nuestros servicios.")}${techGrid()}<div class="center" style="margin-top:22px">${link("technology","Ver tecnologías →","button button-green")}</div></div></section>
     ${experienceSection(crane?"vigo-grua":"madrid-ora")}
     <section class="section section-pale"><div class="container"><h2>Nuestra presencia en ${name}</h2><div class="mini-list">${Array.from({length:8},(_,i)=>link("where",`Municipio ${i+1} →`)).join("")}</div></div></section>
     ${crane?"":`<section class="section section-blue"><div class="container two-col"><div class="placeholder image-technology"></div><div><h2>Indicadores relevantes</h2><p>Indicadores de la operación y la gestión del servicio.</p></div></div></section>`}
@@ -1032,23 +1036,20 @@ function parkingDetail() {
 function aboutPage() {
   return shell("about", `${hero("Experiencia e innovación","Grupo Setex es una empresa familiar con más de 40 años de experiencia en el sector, especializada en soluciones tecnológicas para la movilidad. Nuestra misión es mejorar la gestión del transporte y contribuir al desarrollo de ciudades más eficientes, sostenibles e inteligentes.")}
   <section class="section"><div class="container"><div class="card-grid">${[["Personas","Equipo humano","image-person"],["Ciudades","Movilidad urbana","image-city"],["Innovación","Tecnología","image-technology"]].map(([a,b,image])=>`<article class="placeholder ${image}" style="display:flex;align-items:end;padding:18px;color:white"><div><h3>${a}</h3><p>${b}</p></div></article>`).join("")}</div></div></section>
-  <section class="section"><div class="container">${[["quienes-somos","Quiénes somos","Actualmente gestionamos miles de plazas de estacionamiento regulado en diferentes municipios, ofreciendo una operación moderna, transparente y adaptada a las necesidades de cada entorno urbano."],["cultura","Cultura corporativa","Actualmente gestionamos servicios urbanos con compromiso con las personas, el trabajo en equipo y la innovación."],["presencia-internacional","Presencia internacional","Información sobre nuestra presencia internacional próximamente."],["solvencia","Solvencia y experiencia","Contamos con una sólida trayectoria en soluciones de movilidad y gestión urbana. La experiencia del equipo y el conocimiento local permiten ofrecer servicios eficientes y alineados con las necesidades de cada ciudad."]].map(([id,h,t])=>`<div id="${id}" class="two-col anchor-section" style="margin-bottom:34px"><h2>${h}</h2><p class="text-content">${t}</p></div>`).join("")}</div></section>
+  <section class="section"><div class="container">${[["quienes-somos","Sobre nosotros","Actualmente gestionamos miles de plazas de estacionamiento regulado en diferentes municipios, ofreciendo una operación moderna, transparente y adaptada a las necesidades de cada entorno urbano."],["cultura","Cultura corporativa","Actualmente gestionamos servicios urbanos con compromiso con las personas, el trabajo en equipo y la innovación."],["presencia-internacional","Presencia internacional","Información sobre nuestra presencia internacional próximamente."],["solvencia","Solvencia y experiencia","Contamos con una sólida trayectoria en soluciones de movilidad y gestión urbana. La experiencia del equipo y el conocimiento local permiten ofrecer servicios eficientes y alineados con las necesidades de cada ciudad."]].map(([id,h,t])=>`<div id="${id}" class="two-col anchor-section" style="margin-bottom:34px"><h2>${h}</h2><p class="text-content">${t}</p></div>`).join("")}</div></section>
   <section id="personas" class="section anchor-section"><div class="container">${sectionHeading("Conoce parte de nuestro equipo")}<div class="team-grid">${["Jaime López de Aguilar","Mercedes de Mingo","Empleado","Empleado"].map((n,i)=>`<article class="team-card"><div class="placeholder image-person"></div><h3>${n}</h3><p>${i===0?"CEO & Founder":"VP of Product"}</p><p>Información del perfil pendiente de validación.</p></article>`).join("")}</div></div></section>
   <section id="recorrido" class="story-section anchor-section"><div class="container">
     <div class="story-intro"><span class="story-kicker">NUESTRO RECORRIDO</span><h2>Nuestro recorrido</h2><p>Descubre los hitos que han marcado la evolución de Grupo Setex.</p><small>Hitos de referencia pendientes de validación.</small></div>
     <div class="story-layout">
-      <div class="story-visual" aria-hidden="true"><div class="story-landscape"></div><div class="story-orbit story-orbit-one"></div><div class="story-orbit story-orbit-two"></div><div class="story-visual-copy"><span>GRUPO SETEX · NUESTRO RECORRIDO</span><strong id="story-year">1984</strong><span id="story-caption">Fundación de la compañía</span></div><div class="story-progress"><span></span></div></div>
-      <div class="story-steps">${milestones.map(([year,title,text],i)=>`<article class="story-step" id="recorrido-${year}" data-story-step="${year}"><div class="story-step-card"><span class="story-number">0${i+1} / 0${milestones.length}</span><p class="story-step-year">${year}</p><h3>${title}</h3><p>${text}</p></div></article>`).join("")}</div>
+      <div class="story-visual" aria-hidden="true"><div class="story-landscape"></div><div class="story-orbit story-orbit-one"></div><div class="story-orbit story-orbit-two"></div><div class="story-visual-copy"><strong id="story-year">1984</strong></div><div class="story-progress"><span></span></div></div>
+      <div class="story-steps">${milestones.map(([year,title,text],i)=>`<article class="story-step" id="recorrido-${year}" data-story-step="${year}"><div class="story-step-card"><span class="story-number">0${i+1} / 0${milestones.length}</span><h3>${title}</h3><p>${text}</p></div></article>`).join("")}</div>
     </div>
   </div></section>`);
 }
 
 function placeholderPage(page) {
   const images = { sustainability:"city-parking" };
-  const mobilityContent = ["Conectamos tecnología y operación para gestionar la movilidad urbana, las zonas de bajas emisiones y los accesos, sujetos a confirmación del alcance del servicio.", ["Control de accesos y ZBE", "Gestión de residentes y autorizaciones", "Plataformas de gestión y control", "Lectura de matrículas y sensorización", "Integración con sistemas municipales"]];
   const content = {
-    mobility: mobilityContent,
-    zbe: mobilityContent,
     infrastructure: ["Gestión de movilidad y aparcamiento en infraestructuras de gran afluencia.", ["Operación y atención al usuario", "Gestión de estacionamientos y accesos", "Tecnología y seguimiento de la actividad"]],
     sustainability: ["Nuestro compromiso con una movilidad sostenible y una gestión responsable.", ["Medio ambiente y calidad", "Seguridad y salud en el trabajo", "Ética, igualdad y buen gobierno"]]
   };
@@ -1139,7 +1140,6 @@ function setupStory() {
   const steps = [...layout.querySelectorAll("[data-story-step]")];
   const buttons = [...document.querySelectorAll("[data-year]")];
   const year = document.getElementById("story-year");
-  const caption = document.getElementById("story-caption");
   let activeIndex = -1;
 
   buttons.forEach((button, index) => button.addEventListener("click", () => {
@@ -1151,7 +1151,6 @@ function setupStory() {
     if (index !== activeIndex) {
       activeIndex = index;
       year.textContent = milestones[index][0];
-      caption.textContent = milestones[index][1];
       steps.forEach((step, i) => step.classList.toggle("is-active", i === index));
       buttons.forEach((button, i) => {
         button.classList.toggle("active", i === index);
@@ -1219,7 +1218,7 @@ function setupRevealAnimations() {
 }
 
 function renderPage(page, query = "") {
-  const renderers = { home, admin:adminPage, contact:()=>contactPage(query), where:wherePage, jobs:jobsPage, ora:()=>solutionPage("ora"), parkings:()=>solutionPage("parkings"), tow:()=>solutionPage("tow"), suppliers:supplierPage, user:()=>userPage("user",query), userTow:()=>userPage("userTow",query), userParking:()=>userPage("userParking",query), parking:parkingDetail, about:aboutPage, case:()=>caseStudyPage(query), job:()=>jobDetailPage(query), tech:()=>technologyDetailPage(query), mobility:()=>placeholderPage("mobility"), zbe:()=>placeholderPage("zbe"), infrastructure:()=>placeholderPage("infrastructure"), technology:()=>technologyPage(), sustainability:()=>placeholderPage("sustainability"), legal:()=>constructionPage("legal"), privacy:()=>constructionPage("privacy"), cookies:()=>constructionPage("cookies"), dossier:()=>constructionPage("dossier"), solvencyDocument:()=>constructionPage("solvencyDocument"), technologyCatalog:()=>constructionPage("technologyCatalog"), certificationsDocument:()=>constructionPage("certificationsDocument") };
+  const renderers = { home, admin:adminPage, contact:()=>contactPage(query), where:wherePage, jobs:jobsPage, ora:()=>solutionPage("ora"), parkings:()=>solutionPage("parkings"), tow:()=>solutionPage("tow"), suppliers:supplierPage, user:()=>userPage("user",query), userTow:()=>userPage("userTow",query), userParking:()=>userPage("userParking",query), parking:parkingDetail, about:aboutPage, case:()=>caseStudyPage(query), job:()=>jobDetailPage(query), tech:()=>technologyDetailPage(query), infrastructure:()=>placeholderPage("infrastructure"), technology:()=>technologyPage(), sustainability:()=>placeholderPage("sustainability"), legal:()=>constructionPage("legal"), privacy:()=>constructionPage("privacy"), cookies:()=>constructionPage("cookies"), dossier:()=>constructionPage("dossier"), solvencyDocument:()=>constructionPage("solvencyDocument"), technologyCatalog:()=>constructionPage("technologyCatalog"), certificationsDocument:()=>constructionPage("certificationsDocument") };
   if (!Object.prototype.hasOwnProperty.call(renderers, page)) throw new Error(`Página desconocida: ${page}`);
   return renderers[page]();
 }
