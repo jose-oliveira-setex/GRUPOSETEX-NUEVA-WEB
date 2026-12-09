@@ -33,3 +33,5 @@ button.back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 60; di
 button.back-to-top:hover { background: #6aa522; transform: translateY(-2px); }
 button.back-to-top[hidden] { display: none; }
 @media (max-width: 760px) { button.back-to-top { right: 15px; bottom: 15px; } }
+.footer-complaints-btn { display: flex; width: fit-content; margin-top: 16px; }
+.footer-col a.footer-complaints-btn, .footer-col a.footer-complaints-btn span { color: #fff; }

@@ -173,7 +173,7 @@ function footer() {
     <div class="footer-brand">${logo()}<p>Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.</p>${link("dossier","Descargar dosier (pendiente) →","button button-green button-small")}</div>
     <div class="footer-col"><h4>Soluciones</h4>${solutionLinks.map(([n,id])=>link(id,n)).join("")}</div>
     <div class="footer-col"><h4>Empresa</h4>${[["Grupo Setex","about"],["Administraciones públicas","admin"],["Colaboraciones y alianzas","suppliers"],["Trabaja con nosotros","jobs"],["Contacto","contact"]].map(([n,id])=>link(id,n)).join("")}</div>
-    <div class="footer-col"><h4>Atención y Calidad</h4><p>Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.</p></div>
+    <div class="footer-col"><h4>Atención y Calidad</h4><p>Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.</p><a class="button button-green button-small footer-complaints-btn" href="canal-denuncias.html">Canal de denuncias →</a></div>
   </div><div class="footer-bottom"><p>© 2026 Grupo Setex. Todos los derechos reservados.</p><div class="footer-legal">${link("legal","Aviso Legal")}${link("privacy","Política de Privacidad")}${link("cookies","Política de Cookies")}</div></div></div></footer>`;
 }
 function shell(page, body) {
