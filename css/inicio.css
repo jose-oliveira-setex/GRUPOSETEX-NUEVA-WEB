@@ -790,14 +790,14 @@ body {
   font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: #787879;
   margin-bottom: 8px;
 }
 
 .metric-label-clean {
   font-size: 0.86rem;
   line-height: 1.5;
-  color: var(--text-body);
+  color: #787879;
 }
 
 /* =========================================================

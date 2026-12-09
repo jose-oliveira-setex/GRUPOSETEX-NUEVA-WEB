@@ -1,19 +1,5 @@
-:root { --draft-notice-height: 48px; }
+:root { --draft-notice-height: 0px; }
 body { padding-top: var(--draft-notice-height); }
-.draft-notice {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1000;
-  height: var(--draft-notice-height);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 16px;
-  background: #e7f0dc;
-  color: #233b1c;
-  text-align: center;
-  font: 600 12px/1.3 Inter, Arial, sans-serif;
-}
 .site-header, .site-header.is-solid { top: var(--draft-notice-height); }
 body[data-page] .site-header, body[data-page] .site-header.is-solid { top: 0; }
 html { scroll-padding-top: calc(96px + var(--draft-notice-height)); }
@@ -31,5 +17,19 @@ html { scroll-padding-top: calc(96px + var(--draft-notice-height)); }
   }
 }
 @media (max-width: 430px) {
-  :root { --draft-notice-height: 60px; }
+  :root { --draft-notice-height: 0px; }
 }
+
+.cert-band { margin-top: -36px; padding: 0 24px 8px; }
+.cert-band-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
+.cert-band h4 { margin: 0 0 18px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #787879; }
+.cert-band-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; align-items: center; justify-items: center; }
+.cert-band-badge img { display: block; width: 96px; height: 112px; object-fit: contain; }
+.cert-band-note { margin: 14px 0 0; color: #787879; font-size: .7rem; }
+@media (max-width: 900px) { .cert-band-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cert-band-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+button.back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #7ab82a; color: #fff; cursor: pointer; box-shadow: 0 8px 22px rgba(60, 100, 20, .35); transition: background .2s, transform .2s; }
+button.back-to-top:hover { background: #6aa522; transform: translateY(-2px); }
+button.back-to-top[hidden] { display: none; }
+@media (max-width: 760px) { button.back-to-top { right: 15px; bottom: 15px; } }

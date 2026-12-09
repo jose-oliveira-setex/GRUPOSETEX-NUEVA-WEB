@@ -144,3 +144,16 @@ if (reducedMotion) {
     video.removeAttribute("autoplay");
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const backToTopButton = document.querySelector(".back-to-top");
+  if (backToTopButton && !document.getElementById("app")) {
+    const updateBackToTop = () => { backToTopButton.hidden = window.scrollY < Math.max(500, window.innerHeight * 0.7); };
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTopButton.addEventListener("click", () => {
+      if (typeof lenis !== "undefined" && lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  }
+});

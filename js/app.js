@@ -155,7 +155,7 @@ function header(page) {
       ${link("jobs","Empleo","nav-link")}
     </nav>
     <div class="header-actions">
-      ${link("user",'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Usuario de los servicios</span>',"header-user")}
+      ${link("where",'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Usuario de los servicios</span>',"header-user")}
       ${link("contact","Contacto →","header-contact")}
     </div>
   </header>`;
@@ -167,28 +167,18 @@ function cta() {
   return `<section class="cta-section"><div class="container"><div class="cta-band"><h2>Soluciones inteligentes para la<br class="cta-break"> movilidad urbana</h2>${link("contact",'<span>Contáctanos</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg></span>',"button button-green")}</div></div></section>`;
 }
 function footer() {
-  const certificates = [
-    ["cert-demo-iso-9001.svg", "Distintivo de muestra ISO 9001:2015"],
-    ["cert-demo-iso-14001.svg", "Distintivo de muestra ISO 14001:2015"],
-    ["cert-demo-iso-45001.svg", "Distintivo de muestra ISO 45001:2018"],
-    ["cert-demo-iso-27001.svg", "Distintivo de muestra ISO 27001:2022"],
-    ["cert-demo-iso-50001.svg", "Distintivo de muestra ISO 50001:2018"],
-    ["cert-demo-iso-39001.svg", "Distintivo de muestra ISO 39001:2012"],
-    ["cert-demo-ens-medium.svg", "Distintivo de muestra ENS, categoría media"],
-    ["cert-demo-ens-high.svg", "Distintivo de muestra ENS, categoría alta"]
-  ];
-  return `<footer class="site-footer"><div class="container"><div class="footer-grid">
+  const certificates = [["cert-iso-9001.png", "Distintivo de muestra ISO 9001:2015"], ["cert-iso-14001.png", "Distintivo de muestra ISO 14001:2015"], ["cert-iso-45001.png", "Distintivo de muestra ISO 45001:2018"], ["cert-iso-27001.png", "Distintivo de muestra ISO 27001:2022"], ["cert-iso-9001.png", "Distintivo de muestra ISO 9001:2015"], ["cert-iso-14001.png", "Distintivo de muestra ISO 14001:2015"], ["cert-iso-45001.png", "Distintivo de muestra ISO 45001:2018"], ["cert-iso-27001.png", "Distintivo de muestra ISO 27001:2022"]];
+  const band = `<section class="cert-band" aria-label="Certificaciones"><div class="cert-band-inner"><h4>Certificaciones</h4><div class="cert-band-grid">${certificates.map(([image, alt]) => `<div class="cert-band-badge"><img src="assets/${image}" alt="${alt}" loading="lazy"></div>`).join("")}</div></div></section>`;
+  return `<footer class="site-footer">${band}<div class="container"><div class="footer-grid">
     <div class="footer-brand">${logo()}<p>Más de 40 años impulsando soluciones de movilidad sostenible y gestión inteligente del espacio urbano.</p>${link("dossier","Descargar dosier (pendiente) →","button button-green button-small")}</div>
     <div class="footer-col"><h4>Soluciones</h4>${solutionLinks.map(([n,id])=>link(id,n)).join("")}</div>
     <div class="footer-col"><h4>Empresa</h4>${[["Grupo Setex","about"],["Administraciones públicas","admin"],["Colaboraciones y alianzas","suppliers"],["Trabaja con nosotros","jobs"],["Contacto","contact"]].map(([n,id])=>link(id,n)).join("")}</div>
     <div class="footer-col"><h4>Atención y Calidad</h4><p>Comprometidos con la excelencia operativa, la innovación tecnológica y la sostenibilidad en cada municipio.</p></div>
-  </div><section class="footer-certifications" aria-label="Certificaciones de ejemplo"><h4>Certificaciones</h4><div class="footer-certification-grid">
-    ${certificates.map(([image, alt]) => `<div class="footer-certification-badge"><img class="footer-certification-image" src="assets/${image}" alt="${alt}" width="160" height="120" loading="lazy"></div>`).join("")}
-  </div><p class="footer-certifications-note">Distintivos de muestra, pendientes de validación.</p></section><div class="footer-bottom"><p>© 2026 Grupo Setex. Todos los derechos reservados.</p><div class="footer-legal">${link("legal","Aviso Legal")}${link("privacy","Política de Privacidad")}${link("cookies","Política de Cookies")}</div></div></div></footer>`;
+  </div><div class="footer-bottom"><p>© 2026 Grupo Setex. Todos los derechos reservados.</p><div class="footer-legal">${link("legal","Aviso Legal")}${link("privacy","Política de Privacidad")}${link("cookies","Política de Cookies")}</div></div></div></footer>`;
 }
 function shell(page, body) {
   const showCta = !["contact", "legal", "privacy", "cookies", "dossier", "solvencyDocument", "technologyCatalog", "certificationsDocument"].includes(page);
-  return `${header(page)}<main tabindex="-1">${body}${showCta ? cta() : ""}</main>${footer()}<button type="button" class="back-to-top" aria-label="Volver al inicio de la página" hidden>↑ <span>Volver arriba</span></button>`;
+  return `${header(page)}<main tabindex="-1">${body}${showCta ? cta() : ""}</main>${footer()}<button type="button" class="back-to-top" aria-label="Volver arriba" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>`;
 }
 function sectionHeading(title, copy = "") {
   return `<div class="section-heading"><h2>${title}</h2>${copy ? `<p>${copy}</p>` : ""}</div>`;
@@ -1061,7 +1051,7 @@ function placeholderPage(page) {
 
 function technologyPage() {
   return shell("technology", `${hero("Tecnologías","Tecnologías para la movilidad y la gestión de servicios urbanos.")}
-    <section class="section technology-section"><div class="container">${technologies.map((tech,i)=>`<article class="two-col technology-row ${i % 2 === 0 ? "image-first" : ""}"><div class="text-content"><h2>${tech.name}</h2><p>Información sobre esta tecnología pendiente de validación.</p>${link(`tech?id=${tech.id}`,"Ver detalle →","button button-green")}</div><div class="technology-image" style="background-image:url('assets/sample-${tech.image}.jpg')" aria-hidden="true"></div></article>`).join("")}</div></section>`);
+    <section class="section technology-section"><div class="container">${technologies.map((tech,i)=>`<article class="two-col technology-row ${i % 2 === 0 ? "image-first" : ""}"><div class="text-content"><h2>${tech.name}</h2><p>Información sobre esta tecnología pendiente de validación.</p></div><div class="technology-image" style="background-image:url('assets/sample-${tech.image}.jpg')" aria-hidden="true"></div></article>`).join("")}</div></section>`);
 }
 
 function technologyDetailPage(query) {

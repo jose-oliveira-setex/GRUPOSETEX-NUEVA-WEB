@@ -99,7 +99,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--setex-slate);
+  color: #787879;
   margin-bottom: 10px;
 }
 
@@ -126,7 +126,7 @@ body {
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.025em;
-  color: var(--text-dark);
+  color: #787879;
 }
 
 .section-title.single-line .line-inner {
@@ -138,7 +138,7 @@ body {
 }
 
 .text-muted-title {
-  color: var(--text-muted-heading);
+  color: #5b7389;
 }
 
 .text-setex-green {
@@ -148,7 +148,7 @@ body {
 .section-desc {
   font-size: 0.96rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: #787879;
   max-width: 640px;
   margin-top: 10px;
 }
@@ -344,7 +344,7 @@ body {
   min-width: 256px;
   padding: 8px;
   border-radius: 8px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--border-light);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
   display: flex;
@@ -493,16 +493,17 @@ body {
 
 .split-title {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
   font-weight: 700;
-  color: var(--text-dark);
+  letter-spacing: -0.02em;
+  color: #787879;
   margin-bottom: 14px;
 }
 
 .split-copy {
   font-size: 0.95rem;
   line-height: 1.65;
-  color: var(--text-body);
+  color: #787879;
   margin-bottom: 14px;
 }
 
@@ -589,14 +590,14 @@ body {
   font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: #787879;
   margin-bottom: 6px;
 }
 
 .metric-label-clean {
   font-size: 0.85rem;
   line-height: 1.5;
-  color: var(--text-body);
+  color: #787879;
 }
 
 .quality-total-card {
@@ -613,16 +614,17 @@ body {
 
 .quality-total-card h3 {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
   font-weight: 700;
-  color: var(--text-dark);
+  letter-spacing: -0.02em;
+  color: #787879;
   margin-bottom: 12px;
 }
 
 .quality-total-card p {
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: #787879;
   margin-bottom: 22px;
 }
 
@@ -671,16 +673,16 @@ body {
 
 .cert-card h3 {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: #787879;
   margin-bottom: 10px;
 }
 
 .cert-card p {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: #787879;
   margin-bottom: 22px;
   flex-grow: 1;
 }
@@ -779,16 +781,16 @@ body {
 
 .case-content-box h3 {
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: #787879;
   margin-bottom: 10px;
 }
 
 .case-content-box p {
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: #787879;
   margin-bottom: 14px;
 }
 
@@ -896,15 +898,16 @@ body {
 
 .tech-card h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  color: #787879;
   margin-bottom: 10px;
 }
 
 .tech-card p {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: #787879;
 }
 .tech-card .btn-pill { align-self: flex-start; margin-top: 20px; }
 

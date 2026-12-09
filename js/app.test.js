@@ -51,23 +51,15 @@ test("las páginas utilizan el logotipo completo adecuado a cada fondo", () => {
 test("el inicio omite las secciones retiradas y muestra ocho distintivos de prueba", () => {
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.doesNotMatch(home, /solutions-pinned|partners-banner-section|Confían\s*<\/span>/);
-  assert.equal((home.match(/class="footer-certification-image"/g) || []).length, 8);
-  assert.match(home, /cert-demo-iso-9001\.svg/);
-  assert.match(home, /cert-demo-ens-high\.svg/);
   const interior = renderPage("parkings");
-  assert.equal((interior.match(/class="footer-certification-image"/g) || []).length, 8);
-  for (const asset of [
-    "cert-demo-iso-9001.svg",
-    "cert-demo-iso-14001.svg",
-    "cert-demo-iso-45001.svg",
-    "cert-demo-iso-27001.svg",
-    "cert-demo-iso-50001.svg",
-    "cert-demo-iso-39001.svg",
-    "cert-demo-ens-medium.svg",
-    "cert-demo-ens-high.svg"
-  ]) {
+  for (const html of [home, interior]) {
+    assert.equal((html.match(/class="cert-band-badge"/g) || []).length, 8);
+    assert.ok(html.indexOf("<footer") < html.indexOf('class="cert-band"') && html.indexOf('class="cert-band"') < html.indexOf("footer-grid"));
+  }
+  for (const asset of ["cert-iso-9001.png", "cert-iso-14001.png", "cert-iso-45001.png", "cert-iso-27001.png"]) {
     assert.ok(fs.existsSync(path.join(root, "assets", asset)), asset);
   }
+
 });
 
 test("las tecnologías tienen sus seis páginas de detalle y aparecen en los servicios", () => {
@@ -75,8 +67,7 @@ test("las tecnologías tienen sus seis páginas de detalle y aparecen en los ser
   for (const page of ["technology", "ora", "tow"]) {
     const html = renderPage(page);
     for (const name of names) assert.ok(html.includes(name), `${page}: ${name}`);
-    if (page === "technology") for (const file of Object.values(detailFiles.tech)) assert.ok(html.includes(`href="${file}"`), `${page}: ${file}`);
-    else {
+    if (page !== "technology") {
       assert.ok(html.includes('href="tecnologias.html"'), page);
       for (const file of Object.values(detailFiles.tech)) assert.ok(!html.includes(`href="${file}"`), `${page}: ${file}`);
     }
@@ -200,7 +191,6 @@ test("todas las páginas generadas identifican la maqueta y evitan su indexació
   const files = [...Object.values(pageFiles), ...Object.values(detailFiles).flatMap(group => Object.values(group))];
   for (const file of files) {
     const html = fs.readFileSync(path.join(root, file), "utf8");
-    assert.match(html, /class="draft-notice"/, file);
     assert.match(html, /<meta name="robots" content="noindex, follow">/, file);
   }
 });

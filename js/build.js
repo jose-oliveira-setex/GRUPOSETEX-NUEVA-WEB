@@ -79,7 +79,6 @@ ${globeStyles}  <link rel="stylesheet" href="css/styles.css">
 ${globeScripts}  <script src="js/app.js" defer></script>
 </head>
 <body data-page="${page}">
-  <div class="draft-notice">Maqueta de presentación: la información y las cifras son inventadas o están pendientes de validación.</div>
   <div id="app">${renderPage(page, query)}</div>
 </body>
 </html>
